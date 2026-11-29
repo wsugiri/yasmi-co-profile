@@ -3,7 +3,13 @@ dist/
 build/
 .env
 .env.local
+envs/
 .DS_Store
 *.log
 references
 package-lock.json
+function.zip
+layer.zip
+layer/
+remote-package.json
+app/backend/src/views/

@@ -1,0 +1,20 @@
+stages:
+  - deploy
+
+variables:
+  BUCKET_NAME: warsoo-tech
+  APP_NAME: yasmi-co-profile
+  AWS_REGION: ap-southeast-1
+  ROLE_NAME: lambda-executor
+  RUNTIME: nodejs22.x
+  STATIC_INDEX: index.html
+
+deploy_lambda:
+  image: node:22
+  stage: deploy
+  script:
+    - chmod +x deploy.sh
+    - ./deploy.sh
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "master" || $CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "development"'

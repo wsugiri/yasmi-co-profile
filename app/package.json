@@ -1,5 +1,6 @@
 {
   "name": "majalah-model-cms-monorepo",
+  "version": "1.0.0",
   "private": true,
   "workspaces": [
     "backend",
@@ -9,7 +10,11 @@
     "dev": "concurrently -n BE,FE -c cyan,green \"npm run dev:backend\" \"npm run dev:frontend\"",
     "dev:backend": "npm --workspace=backend run dev",
     "dev:frontend": "npm --workspace=frontend run dev",
-    "build:frontend": "npm --workspace=frontend run build"
+    "build:frontend": "npm --workspace=frontend run build",
+    "migrate": "npm --workspace=backend run db:migrate",
+    "seed": "npm --workspace=backend run db:seed",
+    "config-dn": "aws s3 cp s3://warsoo-tech/config/yasmi-co-profile ../envs --recursive --region ap-southeast-1",
+    "config-up": "aws s3 cp ../envs s3://warsoo-tech/config/yasmi-co-profile --recursive --region ap-southeast-1"
   },
   "devDependencies": {
     "concurrently": "^9.1.0"
