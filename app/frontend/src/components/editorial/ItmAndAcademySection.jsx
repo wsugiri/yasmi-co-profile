@@ -216,7 +216,7 @@ export function ItmAndAcademySection({
 
       {/* 2. YAPMI ACADEMY CLASSES (MYSQL-DRIVEN) */}
       {(mode === 'ALL' || mode === 'ACADEMY') && academyClasses.length > 0 && (
-        <section style={{ padding: '64px 0 40px' }}>
+        <section style={{ padding: '72px 0 40px' }}>
           <div className="ed-wrap">
             <Box mb={30}>
               <span className="eyebrow">PENDIDIKAN &amp; PELATIHAN TALENTA</span>

@@ -107,7 +107,7 @@ export function EventAgendaSection({ config, events = [] }) {
 
 export function VideoGallerySection({ config, videos = [] }) {
   return (
-    <section style={{ padding: '56px 0 40px' }}>
+    <section style={{ padding: '72px 0 40px' }}>
       <div className="ed-wrap">
         <Group justify="space-between" align="flex-end" mb={28} wrap="wrap" gap={16}>
           <Box>

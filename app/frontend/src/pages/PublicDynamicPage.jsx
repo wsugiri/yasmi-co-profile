@@ -167,7 +167,7 @@ export function PublicDynamicPage({ portalData, loading, onRefreshLeaderboard })
 
             default:
               return (
-                <section key={sec.id} style={{ padding: '64px 0' }}>
+                <section key={sec.id} style={{ padding: '72px 0 40px' }}>
                   <div className="ed-wrap">
                     <Card
                       p={{ base: 24, sm: 40 }}
