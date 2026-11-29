@@ -1,84 +1,15 @@
 import { Router } from 'express';
 import { ROLES, requireAdminRoles } from '../middleware/adminAuth.js';
 import { store, appendAuditLog } from '../data/store.js';
+import publicRoutes from './public.routes.js';
 
 const router = Router();
 const RESERVED_SLUGS = ['admin', 'api', 'login', 'assets', 'berita'];
 
-/* ================= PUBLIC READ-ONLY & GUEST CHECKOUT ================= */
-router.get('/public/site-config', (_req, res) => {
-  res.json({ data: store.siteSettings });
-});
+/* ================= 100% MYSQL PUBLIC & WEBHOOK ROUTES ================= */
+router.use(publicRoutes);
 
-router.get('/public/navigation', (_req, res) => {
-  const visible = store.menus
-    .filter((m) => m.is_visible)
-    .sort((a, b) => a.sort_order - b.sort_order);
-  res.json({ data: visible });
-});
-
-router.get('/public/pages/:slug', (req, res) => {
-  const page = store.pages.find((p) => p.slug === req.params.slug && p.status === 'PUBLISHED');
-  if (!page) return res.status(404).json({ error: 'PAGE_NOT_FOUND' });
-  res.json({ data: page });
-});
-
-router.get('/public/articles', (_req, res) => {
-  res.json({ data: store.articles.filter((a) => a.status === 'PUBLISHED') });
-});
-
-router.get('/public/voting/leaderboard', (_req, res) => {
-  res.json({ data: store.contestants });
-});
-
-router.post('/public/voting/orders', (req, res) => {
-  const { contestant_id, voter_name, voter_whatsapp, voter_email, vote_qty = 1, payment_method = 'QRIS' } = req.body;
-  const contestant = store.contestants.find((c) => c.id === contestant_id);
-  if (!contestant) return res.status(404).json({ error: 'CONTESTANT_NOT_FOUND' });
-
-  const qty = Math.max(1, Math.min(10000, Number(vote_qty)));
-  const unitPrice = 5000;
-  const adminFee = Math.round(qty * unitPrice * 0.007);
-  const order = {
-    id: `ord_${Date.now()}`,
-    order_code: `VOTE-202611-${String(Math.floor(100000 + Math.random() * 899999))}`,
-    contestant_id,
-    voter_name,
-    voter_whatsapp,
-    voter_email,
-    vote_qty: qty,
-    unit_price: unitPrice,
-    admin_fee: adminFee,
-    total_amount: qty * unitPrice + adminFee,
-    payment_method,
-    status: 'PENDING_PAYMENT',
-    expires_at: new Date(Date.now() + 15 * 60 * 1000).toISOString(),
-  };
-  store.voteOrders.unshift(order);
-  res.status(201).json({ data: order });
-});
-
-/* ================= IDEMPOTENT PAYMENT GATEWAY WEBHOOK ================= */
-router.post('/webhooks/payment', (req, res) => {
-  const { order_code, status } = req.body;
-  const order = store.voteOrders.find((o) => o.order_code === order_code);
-  if (!order) return res.status(404).json({ error: 'ORDER_NOT_FOUND' });
-
-  // Strict Idempotency: ignore duplicate PAID webhooks
-  if (order.status === 'PAID') {
-    return res.json({ status: 'ALREADY_PROCESSED', order_code });
-  }
-  if (status === 'PAID') {
-    order.status = 'PAID';
-    order.paid_at = new Date().toISOString();
-    const contestant = store.contestants.find((c) => c.id === order.contestant_id);
-    if (contestant) contestant.total_votes += order.vote_qty;
-    appendAuditLog('pg_webhook', 'VOTE_ORDER_PAID', 'trx_vote_orders', order.order_code);
-  }
-  res.json({ status: 'OK', data: order });
-});
-
-/* ================= PROTECTED /ADMIN CMS ENDPOINTS ================= */
+/* ================= PROTECTED /ADMIN CMS ENDPOINTS (PHASE 1 NEXT) ================= */
 router.put(
   '/admin/menus',
   requireAdminRoles(ROLES.SUPER_ADMIN),

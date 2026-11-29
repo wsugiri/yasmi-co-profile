@@ -1,7 +1,7 @@
 ---
 name: editorial-cms-backend
 description: >-
-  Panduan implementasi backend Node.js (ESM) + Express + PostgreSQL + AWS Lambda untuk Majalah MODEL Indonesia (YAPMI):
+  Panduan implementasi backend Node.js (ESM) + Express + MySQL (mysql2 via DB_DATA) + AWS Lambda untuk Majalah MODEL Indonesia (YAPMI):
   skema mst_/trx_/log_, RBAC 3-role /admin, validasi menu & reserved slugs, serta immutable audit log.
 ---
 
