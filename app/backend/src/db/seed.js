@@ -71,19 +71,19 @@ export async function runSeed() {
     ]
   );
 
-  /* 3. Dynamic Menus (2-Level Hierarchy: Video, Kategori Dropdown, YAPMI Dropdown) */
+  /* 3. Dynamic Menus (2-Level Hierarchy: Berita ▾, Video, YAPMI ▾) */
   await pool.query(`DELETE FROM mst_menus WHERE location = 'HEADER'`);
   const menus = [
     ['m1', 'HEADER', null, 'Beranda', 'INTERNAL_PAGE', '/', 1, 1, 1],
     ['m2', 'HEADER', null, 'Cover', 'INTERNAL_PAGE', '/cover', 1, 2, 1],
     ['m3', 'HEADER', null, 'Vote Cover', 'INTERNAL_PAGE', '/vote', 1, 3, 1],
-    ['m4', 'HEADER', null, 'Video', 'INTERNAL_PAGE', '/video', 0, 4, 1],
-    ['m5', 'HEADER', null, 'Kategori', 'INTERNAL_PAGE', '/berita', 0, 5, 1],
-    ['m5_1', 'HEADER', 'm5', 'Semua Berita', 'INTERNAL_PAGE', '/berita', 0, 1, 1],
-    ['m5_2', 'HEADER', 'm5', 'Fashion', 'INTERNAL_PAGE', '/berita?cat=Fashion', 0, 2, 1],
-    ['m5_3', 'HEADER', 'm5', 'Event YAPMI', 'INTERNAL_PAGE', '/berita?cat=Event%20YAPMI', 0, 3, 1],
-    ['m5_4', 'HEADER', 'm5', 'Artis & Aktor', 'INTERNAL_PAGE', '/berita?cat=Artis%20%26%20Aktor', 0, 4, 1],
-    ['m5_5', 'HEADER', 'm5', 'Wisata & Gaya', 'INTERNAL_PAGE', '/berita?cat=Wisata%20%26%20Gaya', 0, 5, 1],
+    ['m4', 'HEADER', null, 'Berita', 'INTERNAL_PAGE', '/berita', 0, 4, 1],
+    ['m4_1', 'HEADER', 'm4', 'Semua Berita', 'INTERNAL_PAGE', '/berita', 0, 1, 1],
+    ['m4_2', 'HEADER', 'm4', 'Fashion', 'INTERNAL_PAGE', '/berita?cat=Fashion', 0, 2, 1],
+    ['m4_3', 'HEADER', 'm4', 'Event YAPMI', 'INTERNAL_PAGE', '/berita?cat=Event%20YAPMI', 0, 3, 1],
+    ['m4_4', 'HEADER', 'm4', 'Artis & Aktor', 'INTERNAL_PAGE', '/berita?cat=Artis%20%26%20Aktor', 0, 4, 1],
+    ['m4_5', 'HEADER', 'm4', 'Wisata & Gaya', 'INTERNAL_PAGE', '/berita?cat=Wisata%20%26%20Gaya', 0, 5, 1],
+    ['m5', 'HEADER', null, 'Video', 'INTERNAL_PAGE', '/video', 0, 5, 1],
     ['m6', 'HEADER', null, 'YAPMI', 'INTERNAL_PAGE', '/itm', 0, 6, 1],
     ['m6_1', 'HEADER', 'm6', 'Indonesia Top Model 2027', 'INTERNAL_PAGE', '/itm', 0, 1, 1],
     ['m6_2', 'HEADER', 'm6', 'YAPMI Academy', 'INTERNAL_PAGE', '/academy', 0, 2, 1],

@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
-import { Badge, Box, Button, Group, Modal, SimpleGrid, Stack, Text } from '@mantine/core';
+import { Badge, Box, Button, Group, SimpleGrid, Stack, Text } from '@mantine/core';
 import { IconArrowUpRight, IconClock } from '@tabler/icons-react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 
 export function NewsEditorialSection({ config, articles = [], categories = [] }) {
+  const navigate = useNavigate();
+  const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const urlCat = searchParams.get('cat');
   const [selectedCat, setSelectedCat] = useState(urlCat || 'Semua');
-  const [activeArticle, setActiveArticle] = useState(null);
 
   useEffect(() => {
     setSelectedCat(urlCat || 'Semua');
@@ -15,16 +16,22 @@ export function NewsEditorialSection({ config, articles = [], categories = [] })
 
   const handleSelectCat = (cat) => {
     setSelectedCat(cat);
-    if (cat === 'Semua') {
-      searchParams.delete('cat');
-      setSearchParams(searchParams, { replace: true });
-    } else {
-      setSearchParams({ cat }, { replace: true });
+    if (location.pathname === '/berita') {
+      if (cat === 'Semua') {
+        searchParams.delete('cat');
+        setSearchParams(searchParams, { replace: true });
+      } else {
+        setSearchParams({ cat }, { replace: true });
+      }
     }
   };
 
-  const catOptions = ['Semua', ...categories.map((c) => c.name)];
+  const openArticle = (slug) => {
+    navigate(`/berita/${slug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
+  const catOptions = ['Semua', ...categories.map((c) => c.name)];
   const filtered =
     selectedCat === 'Semua'
       ? articles
@@ -32,6 +39,7 @@ export function NewsEditorialSection({ config, articles = [], categories = [] })
 
   const heroArticle = filtered[0];
   const sideArticles = filtered.slice(1, 5);
+  const isHome = location.pathname === '/';
 
   return (
     <section style={{ padding: '72px 0' }}>
@@ -53,7 +61,7 @@ export function NewsEditorialSection({ config, articles = [], categories = [] })
             </h2>
           </Box>
 
-          <Group gap={8} wrap="wrap">
+          <Group gap={8} wrap="wrap" align="center">
             {catOptions.map((cat) => {
               const active = selectedCat === cat;
               return (
@@ -77,6 +85,20 @@ export function NewsEditorialSection({ config, articles = [], categories = [] })
                 </Button>
               );
             })}
+            {isHome && (
+              <button
+                type="button"
+                className="ed-cta-lime"
+                style={{ height: 36, padding: '0 14px', fontSize: 12.5 }}
+                onClick={() => {
+                  navigate('/berita');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              >
+                <span>Semua Berita</span>
+                <IconArrowUpRight size={14} />
+              </button>
+            )}
           </Group>
         </Group>
 
@@ -92,7 +114,7 @@ export function NewsEditorialSection({ config, articles = [], categories = [] })
           >
             <Box
               className="ed-card-hover ed-img-zoom"
-              onClick={() => setActiveArticle(heroArticle)}
+              onClick={() => openArticle(heroArticle.slug)}
               style={{
                 position: 'relative',
                 minHeight: 430,
@@ -154,7 +176,7 @@ export function NewsEditorialSection({ config, articles = [], categories = [] })
               {sideArticles.map((art, idx) => (
                 <Box
                   key={art.id}
-                  onClick={() => setActiveArticle(art)}
+                  onClick={() => openArticle(art.slug)}
                   style={{
                     display: 'grid',
                     gridTemplateColumns: '88px 1fr',
@@ -192,7 +214,7 @@ export function NewsEditorialSection({ config, articles = [], categories = [] })
             <Box
               key={art.id}
               className="ed-card-hover ed-img-zoom"
-              onClick={() => setActiveArticle(art)}
+              onClick={() => openArticle(art.slug)}
               style={{
                 background: 'var(--soft)',
                 borderRadius: 'var(--r-card)',
@@ -259,57 +281,6 @@ export function NewsEditorialSection({ config, articles = [], categories = [] })
             </Box>
           ))}
         </SimpleGrid>
-
-        {/* Full Article Reader Modal */}
-        <Modal
-          opened={Boolean(activeArticle)}
-          onClose={() => setActiveArticle(null)}
-          size="lg"
-          centered
-          padding={0}
-          withCloseButton
-        >
-          {activeArticle && (
-            <Box>
-              <Box style={{ height: 300, position: 'relative', overflow: 'hidden' }}>
-                <img
-                  src={activeArticle.image}
-                  alt={activeArticle.title}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }}
-                />
-              </Box>
-              <Stack p={{ base: 20, sm: 30 }} gap={14}>
-                <Group gap={8}>
-                  <Badge radius={6} style={{ background: 'var(--lime)', color: 'var(--ink)' }}>
-                    {activeArticle.category}
-                  </Badge>
-                  <Text size="xs" c="dimmed">
-                    {activeArticle.date} · {activeArticle.author} · {activeArticle.readTime}
-                  </Text>
-                </Group>
-                <Text fw={500} fz={{ base: 22, sm: 30 }} lh={1.15} style={{ letterSpacing: '-0.03em' }}>
-                  {activeArticle.title}
-                </Text>
-                <Text size="md" lh={1.75} style={{ whiteSpace: 'pre-line', color: '#333' }}>
-                  {activeArticle.body}
-                </Text>
-
-                {activeArticle.credits && Object.keys(activeArticle.credits).length > 0 && (
-                  <SimpleGrid cols={{ base: 1, sm: 3 }} spacing={10} mt={8}>
-                    {Object.entries(activeArticle.credits).map(([k, v]) => (
-                      <Box key={k} bg="var(--soft)" p={12} style={{ borderRadius: 10 }}>
-                        <Text className="mono-label" c="dimmed" style={{ fontSize: 9.5 }}>
-                          {k}
-                        </Text>
-                        <Text size="sm" fw={500} mt={2}>{v}</Text>
-                      </Box>
-                    ))}
-                  </SimpleGrid>
-                )}
-              </Stack>
-            </Box>
-          )}
-        </Modal>
       </div>
     </section>
   );

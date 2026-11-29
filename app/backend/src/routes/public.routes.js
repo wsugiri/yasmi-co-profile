@@ -236,6 +236,61 @@ router.get('/public/voting/leaderboard', async (_req, res) => {
   }
 });
 
+router.get('/public/articles/:slug', async (req, res) => {
+  try {
+    const pool = getDbPool();
+    const [rows] = await pool.query(
+      `SELECT a.*, c.name AS category_name, c.slug AS category_slug
+       FROM trx_articles a
+       JOIN mst_categories c ON c.id = a.category_id
+       WHERE a.slug = ? AND a.status = 'PUBLISHED'
+       LIMIT 1`,
+      [req.params.slug]
+    );
+    const a = rows[0];
+    if (!a) return res.status(404).json({ error: 'ARTICLE_NOT_FOUND' });
+
+    const [relRows] = await pool.query(
+      `SELECT a.id, a.slug, a.title, a.excerpt, a.cover_image_url, a.read_time_label, a.published_at, c.name AS category_name
+       FROM trx_articles a
+       JOIN mst_categories c ON c.id = a.category_id
+       WHERE a.status = 'PUBLISHED' AND a.id <> ?
+       ORDER BY (a.category_id = ?) DESC, a.published_at DESC
+       LIMIT 3`,
+      [a.id, a.category_id]
+    );
+
+    const formatArticle = (row) => ({
+      id: row.id,
+      slug: row.slug,
+      category: row.category_name,
+      category_slug: row.category_slug,
+      title: row.title,
+      excerpt: row.excerpt,
+      body: row.body,
+      image: row.cover_image_url,
+      author: row.author_name,
+      readTime: row.read_time_label,
+      credits: parseJsonField(row.credits_json, {}),
+      published_at: row.published_at,
+      date: new Date(row.published_at).toLocaleDateString('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+      }),
+    });
+
+    res.json({
+      data: {
+        ...formatArticle(a),
+        related: relRows.map(formatArticle),
+      },
+    });
+  } catch (err) {
+    res.status(500).json({ error: 'DB_ERROR', message: err.message });
+  }
+});
+
 /* ================= ZERO-LOGIN PAID VOTING ORDER (MYSQL) ================= */
 router.post('/public/voting/orders', async (req, res) => {
   try {

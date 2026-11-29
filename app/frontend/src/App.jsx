@@ -3,8 +3,10 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { ShellAPublicPortal } from './layouts/ShellAPublicPortal';
 import { ShellBAdminCms } from './layouts/ShellBAdminCms';
 import { PublicDynamicPage } from './pages/PublicDynamicPage';
+import { PublicArticleDetailPage } from './pages/PublicArticleDetailPage';
 import { AdminLoginPage } from './pages/AdminLoginPage';
 import { AdminCmsPage } from './pages/AdminCmsPage';
+import { clearAdminSession, getAdminSession } from './auth/adminSession';
 
 const FALLBACK_SETTINGS = {
   site_name: 'Majalah MODEL Indonesia',
@@ -15,10 +17,18 @@ const FALLBACK_SETTINGS = {
   tickers_json: [],
   redaksi_json: [],
   contact_json: {},
+  music_json: {
+    enabled: true,
+    autoplay: true,
+    audio_url: '/assets/lagu-itm-yapmi.mp3',
+    title: 'Lagu Resmi ITM YAPMI',
+    ring_label: 'MODEL · INDONESIA · YAPMI · ',
+    volume: 0.45,
+  },
 };
 
 export default function App() {
-  const [adminRole, setAdminRole] = useState(null);
+  const [adminSession, setAdminSession] = useState(() => getAdminSession());
   const [loading, setLoading] = useState(true);
   const [portalData, setPortalData] = useState({
     siteSettings: FALLBACK_SETTINGS,
@@ -69,59 +79,23 @@ export default function App() {
     }
   }, []);
 
-  const handleAddMenu = (label) => {
-    setPortalData((prev) => ({
-      ...prev,
-      menus: [...prev.menus, { id: `m_${Date.now()}`, label, target_url: '/tentang', is_pinned: false, is_visible: true }],
-    }));
-  };
-
-  const handleTogglePin = (id) => {
-    setPortalData((prev) => ({
-      ...prev,
-      menus: prev.menus.map((m) => (m.id === id ? { ...m, is_pinned: !m.is_pinned } : m)),
-    }));
-  };
-
-  const handleCreatePage = (title, slug) => {
-    setPortalData((prev) => ({
-      ...prev,
-      pages: [
-        ...prev.pages,
-        {
-          id: `pg_${Date.now()}`,
-          title,
-          slug,
-          status: 'PUBLISHED',
-          sections: [
-            {
-              id: `s_${Date.now()}`,
-              section_type: 'RICH_TEXT_EDITORIAL',
-              is_visible: true,
-              config_json: { heading: title, body: `Halaman custom /${slug} dibuat melalui /admin.` },
-            },
-          ],
-        },
-      ],
-      menus: [...prev.menus, { id: `m_${Date.now()}`, label: title.slice(0, 24), target_url: `/${slug}`, is_pinned: false, is_visible: true }],
-    }));
+  const handleLogout = () => {
+    clearAdminSession();
+    setAdminSession(null);
   };
 
   return (
     <Routes>
-      {/* Shell B: /admin Login & Protected CMS */}
-      <Route path="/admin/login" element={<AdminLoginPage onLogin={setAdminRole} />} />
-      <Route element={<ShellBAdminCms adminRole={adminRole} onLogout={() => setAdminRole(null)} />}>
+      {/* Shell B: /admin Login & Protected Editorial Studio CMS */}
+      <Route path="/admin/login" element={<AdminLoginPage onLogin={setAdminSession} />} />
+      <Route element={<ShellBAdminCms adminSession={adminSession} onLogout={handleLogout} />}>
         <Route
           path="/admin/*"
           element={
             <AdminCmsPage
-              adminRole={adminRole}
-              menus={portalData.menus}
-              onAddMenu={handleAddMenu}
-              onTogglePin={handleTogglePin}
-              pages={portalData.pages}
-              onCreatePage={handleCreatePage}
+              adminRole={adminSession?.user?.role}
+              portalData={portalData}
+              onReloadPublic={loadBootstrap}
             />
           }
         />
@@ -138,6 +112,10 @@ export default function App() {
               onRefreshLeaderboard={refreshLeaderboard}
             />
           }
+        />
+        <Route
+          path="/berita/:slug"
+          element={<PublicArticleDetailPage fallbackArticles={portalData.articles} />}
         />
         <Route
           path="/:slug"

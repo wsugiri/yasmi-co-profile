@@ -86,7 +86,7 @@ export function ShellAPublicPortal({ siteSettings, menus }) {
   const isUrlActive = (targetUrl) => {
     const cleanTarget = String(targetUrl || '').split('?')[0];
     if (cleanTarget === '/') return location.pathname === '/';
-    return location.pathname === cleanTarget;
+    return location.pathname === cleanTarget || location.pathname.startsWith(`${cleanTarget}/`);
   };
 
   return (
