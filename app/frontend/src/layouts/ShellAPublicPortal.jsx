@@ -13,6 +13,7 @@ import {
 } from '@mantine/core';
 import { IconArrowUpRight, IconChevronDown, IconLock, IconSparkles } from '@tabler/icons-react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { FloatingMusicPlayer } from '../components/editorial/FloatingMusicPlayer';
 
 /**
  * Shell A: Public Multi-Page Magazine Portal
@@ -460,6 +461,9 @@ export function ShellAPublicPortal({ siteSettings, menus }) {
           </Group>
         </div>
       </footer>
+
+      {/* DB-Configurable Floating Music Disc Player */}
+      <FloatingMusicPlayer musicConfig={siteSettings.music_json} />
     </Box>
   );
 }

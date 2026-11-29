@@ -22,9 +22,11 @@ export async function runSeed() {
   /* 2. Site Settings */
   await pool.query(
     `INSERT INTO mst_site_settings
-      (id, site_name, tagline, theme_tokens_json, logo_url, footer_logo_url, stamp_label, header_cta_label, header_cta_url, tickers_json, redaksi_json, contact_json)
-     VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-     ON DUPLICATE KEY UPDATE updated_at = CURRENT_TIMESTAMP`,
+      (id, site_name, tagline, theme_tokens_json, logo_url, footer_logo_url, stamp_label, header_cta_label, header_cta_url, tickers_json, redaksi_json, contact_json, music_json)
+     VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+     ON DUPLICATE KEY UPDATE
+       music_json = COALESCE(music_json, VALUES(music_json)),
+       updated_at = CURRENT_TIMESTAMP`,
     [
       'Majalah MODEL Indonesia',
       'Top & Keren · Est. 1986',
@@ -57,6 +59,14 @@ export async function runSeed() {
         whatsapp: '0812-8899-1986',
         email: 'redaksi@majalahmodel.id',
         bank: 'BNI KCU Pemuda Rawamangun · 5555.12345.7 a.n. YAPMI',
+      }),
+      JSON.stringify({
+        enabled: true,
+        autoplay: true,
+        audio_url: '/assets/lagu-itm-yapmi.mp3',
+        title: 'Lagu Resmi ITM YAPMI',
+        ring_label: 'MODEL · INDONESIA · YAPMI · ',
+        volume: 0.45,
       }),
     ]
   );

@@ -91,6 +91,14 @@ router.get('/public/bootstrap', async (_req, res) => {
       tickers_json: parseJsonField(rawSettings.tickers_json, []),
       redaksi_json: parseJsonField(rawSettings.redaksi_json, []),
       contact_json: parseJsonField(rawSettings.contact_json, {}),
+      music_json: parseJsonField(rawSettings.music_json, {
+        enabled: true,
+        autoplay: true,
+        audio_url: '/assets/lagu-itm-yapmi.mp3',
+        title: 'Lagu Resmi ITM YAPMI',
+        ring_label: 'MODEL · INDONESIA · YAPMI · ',
+        volume: 0.45,
+      }),
     };
 
     const menus = menuRows.map((m) => ({

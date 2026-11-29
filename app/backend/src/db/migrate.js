@@ -47,9 +47,18 @@ export async function runMigrations() {
         tickers_json JSON NOT NULL,
         redaksi_json JSON NOT NULL,
         contact_json JSON NOT NULL,
+        music_json JSON NULL,
         updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     `);
+
+    const [musicCol] = await conn.query(`
+      SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
+      WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'mst_site_settings' AND COLUMN_NAME = 'music_json'
+    `);
+    if (musicCol.length === 0) {
+      await conn.query(`ALTER TABLE mst_site_settings ADD COLUMN music_json JSON NULL AFTER contact_json`);
+    }
 
     await conn.query(`
       CREATE TABLE IF NOT EXISTS mst_menus (
