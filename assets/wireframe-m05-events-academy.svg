@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Inter, -apple-system, sans-serif">
+  <rect width="960" height="560" rx="14" fill="#0F172A"/>
+  <!-- Header -->
+  <rect x="0" y="0" width="960" height="56" rx="14" fill="#1E293B"/>
+  <rect x="0" y="40" width="960" height="16" fill="#1E293B"/>
+  <text x="24" y="33" fill="#FFFFFF" font-size="14" font-weight="700">🎬 Event Utama (ITM 2027), Galeri Video &amp; YAPMI Academy Manager</text>
+  <rect x="786" y="14" width="154" height="28" rx="14" fill="#D8F75A"/>
+  <text x="863" y="32" fill="#0E0E10" font-size="11" font-weight="700" text-anchor="middle">+ Tambah Event / Video</text>
+
+  <!-- Top Golden Ticket + Countdown -->
+  <rect x="20" y="72" width="560" height="226" rx="14" fill="#1E293B"/>
+  <rect x="36" y="88" width="528" height="64" rx="10" fill="url(#goldGrad)"/>
+  <defs>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B8860B"/>
+      <stop offset="50%" stop-color="#F7DC78"/>
+      <stop offset="100%" stop-color="#C98F12"/>
+    </linearGradient>
+  </defs>
+  <text x="54" y="114" fill="#2A1A00" font-size="10" font-weight="800">★ GOLDEN TICKET BANNER (mst_events.FLAGSHIP_CONTEST)</text>
+  <text x="54" y="136" fill="#2A1A00" font-size="14" font-weight="800">Indonesia Top Model 2027 · 30–31 Jan 2027 · Lippo Mall Nusantara</text>
+
+  <!-- Countdown Boxes -->
+  <rect x="36" y="166" width="84" height="54" rx="10" fill="#D8F75A"/>
+  <text x="78" y="194" fill="#0E0E10" font-size="20" font-weight="800" text-anchor="middle">62</text>
+  <text x="78" y="211" fill="#0E0E10" font-size="9" text-anchor="middle">HARI</text>
+  <rect x="128" y="166" width="84" height="54" rx="10" fill="#0B6FE0"/>
+  <text x="170" y="194" fill="#FFFFFF" font-size="20" font-weight="800" text-anchor="middle">14</text>
+  <text x="170" y="211" fill="#E0F2FE" font-size="9" text-anchor="middle">JAM</text>
+  <rect x="220" y="166" width="84" height="54" rx="10" fill="#0B6FE0"/>
+  <text x="262" y="194" fill="#FFFFFF" font-size="20" font-weight="800" text-anchor="middle">38</text>
+  <text x="262" y="211" fill="#E0F2FE" font-size="9" text-anchor="middle">MENIT</text>
+  <rect x="312" y="166" width="252" height="54" rx="10" fill="#0F172A"/>
+  <text x="326" y="188" fill="#94A3B8" font-size="10">TAB KATEGORI &amp; SYARAT</text>
+  <text x="326" y="208" fill="#FFFFFF" font-size="11" font-weight="600">Peragawan/ti (10 syarat) · Mom &amp; Kids (9)</text>
+
+  <text x="36" y="250" fill="#94A3B8" font-size="10">LINK PENDAFTARAN ONLINE &amp; MATERI POSTER</text>
+  <rect x="36" y="258" width="528" height="28" rx="6" fill="#0F172A"/>
+  <text x="48" y="276" fill="#38BDF8" font-size="11">https://docs.google.com/forms/... · 7 Poster &amp; Roll Banner Aktif</text>
+
+  <!-- Right: YAPMI Academy -->
+  <rect x="596" y="72" width="344" height="226" rx="14" fill="#1E293B"/>
+  <text x="614" y="98" fill="#FFFFFF" font-size="13" font-weight="700">🎓 YAPMI Academy (mst_academy_classes)</text>
+  <rect x="614" y="114" width="308" height="78" rx="10" fill="#0F172A"/>
+  <rect x="626" y="124" width="110" height="20" rx="6" fill="#1FC99A"/>
+  <text x="681" y="137" fill="#FFFFFF" font-size="9" font-weight="700" text-anchor="middle">MODEL BASIC CLASS</text>
+  <text x="626" y="162" fill="#FFFFFF" font-size="12" font-weight="600">Sabtu 13.00–15.00 WIB · 4 Materi</text>
+  <text x="626" y="180" fill="#D8F75A" font-size="10">Promo: Gratis seragam + diskon 12%</text>
+
+  <rect x="614" y="204" width="308" height="78" rx="10" fill="#0F172A"/>
+  <rect x="626" y="214" width="126" height="20" rx="6" fill="#D90012"/>
+  <text x="689" y="227" fill="#FFFFFF" font-size="9" font-weight="700" text-anchor="middle">MODEL ADVANCED CLASS</text>
+  <text x="626" y="252" fill="#FFFFFF" font-size="12" font-weight="600">Sabtu 14.00–16.00 WIB · Acting &amp; Catwalk</text>
+  <text x="626" y="270" fill="#94A3B8" font-size="10">CTA Direct WA: wa.me/6285280054476</text>
+
+  <!-- Bottom: Video Gallery & Agenda -->
+  <rect x="20" y="314" width="920" height="226" rx="14" fill="#1E293B"/>
+  <text x="38" y="342" fill="#FFFFFF" font-size="13" font-weight="700">🎥 Galeri Video (mst_videos) &amp; Agenda Liputan (COVERAGE_AGENDA)</text>
+
+  <rect x="38" y="360" width="206" height="160" rx="10" fill="#0F172A"/>
+  <rect x="48" y="370" width="186" height="84" rx="8" fill="#0B6FE0"/>
+  <text x="141" y="416" fill="#FFFFFF" font-size="22" text-anchor="middle">▶</text>
+  <text x="48" y="474" fill="#FFFFFF" font-size="11" font-weight="700">Iklan Resmi ITM 2027</text>
+  <text x="48" y="490" fill="#94A3B8" font-size="10">SELF_HOSTED_MP4 · 1:16</text>
+  <text x="48" y="508" fill="#D8F75A" font-size="9">Grup: ITM 2027</text>
+
+  <rect x="258" y="360" width="206" height="160" rx="10" fill="#0F172A"/>
+  <rect x="268" y="370" width="186" height="84" rx="8" fill="#DC2626"/>
+  <text x="361" y="416" fill="#FFFFFF" font-size="14" font-weight="800" text-anchor="middle">YouTube · MStyle TV</text>
+  <text x="268" y="474" fill="#FFFFFF" font-size="11" font-weight="700">Grand Final Cover 2026</text>
+  <text x="268" y="490" fill="#94A3B8" font-size="10">YOUTUBE_LINK · 16:48</text>
+  <text x="268" y="508" fill="#38BDF8" font-size="9">Grup: MStyle TV</text>
+
+  <!-- Agenda List -->
+  <rect x="480" y="360" width="442" height="160" rx="10" fill="#0F172A"/>
+  <text x="498" y="384" fill="#D8F75A" font-size="10" font-weight="700">AGENDA LIPUTAN ACARA (4 AKTIF)</text>
+  <text x="498" y="410" fill="#FFFFFF" font-size="12" font-weight="600">24–27 Sep 2026 · Halal Indo 2026 (ICE Tangerang)</text>
+  <text x="498" y="438" fill="#CBD5E1" font-size="12">17–20 Sep 2026 · FLOII Expo 2026 (ICE BSD City)</text>
+  <text x="498" y="466" fill="#CBD5E1" font-size="12">30 Sep–4 Okt 2026 · Hari Batik Nasional (Surabaya)</text>
+  <text x="498" y="494" fill="#CBD5E1" font-size="12">Sep 2026 · Grand Final Cover Boy/Girl/Kids 2026</text>
+</svg>

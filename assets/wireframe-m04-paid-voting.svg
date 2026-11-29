@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Inter, -apple-system, sans-serif">
+  <rect width="960" height="560" rx="14" fill="#0B6FE0"/>
+  <!-- Header -->
+  <rect x="16" y="16" width="928" height="62" rx="14" fill="rgba(255,255,255,0.14)"/>
+  <text x="36" y="42" fill="#D8F75A" font-size="10" font-weight="700">PEMILIHAN COVER 2027 · PAID VOTING ENGINE</text>
+  <text x="36" y="64" fill="#FFFFFF" font-size="18" font-weight="700">Dukung Cover Favoritmu (QRIS · E-Wallet · Virtual Account)</text>
+  <rect x="630" y="28" width="96" height="36" rx="18" fill="#0E0E10"/>
+  <text x="678" y="50" fill="#FFFFFF" font-size="11" font-weight="700" text-anchor="middle">Cover Boy</text>
+  <rect x="734" y="28" width="96" height="36" rx="18" fill="rgba(255,255,255,0.2)"/>
+  <text x="782" y="50" fill="#FFFFFF" font-size="11" text-anchor="middle">Cover Girl</text>
+  <rect x="838" y="28" width="92" height="36" rx="18" fill="rgba(255,255,255,0.2)"/>
+  <text x="884" y="50" fill="#FFFFFF" font-size="11" text-anchor="middle">Cover Kids</text>
+
+  <!-- Left: Finalist Grid -->
+  <rect x="16" y="92" width="586" height="452" rx="18" fill="#FFFFFF"/>
+  <text x="36" y="122" fill="#0E0E10" font-size="13" font-weight="700">Poster Finalis Cover Boy 2027 (mst_contestants)</text>
+  <text x="36" y="140" fill="#64748B" font-size="11">1. Pilih Poster → 2. Paket Vote → 3. Bayar QRIS/VA → 4. Suara Masuk Otomatis</text>
+
+  <!-- Card 1 -->
+  <rect x="36" y="156" width="174" height="256" rx="14" fill="#F1F5F9"/>
+  <rect x="44" y="164" width="158" height="150" rx="10" fill="#1E293B"/>
+  <rect x="52" y="172" width="42" height="20" rx="10" fill="#D8F75A"/>
+  <text x="73" y="185" fill="#0E0E10" font-size="9" font-weight="800" text-anchor="middle">#1</text>
+  <rect x="148" y="172" width="46" height="20" rx="10" fill="#FFFFFF"/>
+  <text x="171" y="185" fill="#0E0E10" font-size="9" font-weight="700" text-anchor="middle">CB-01</text>
+  <text x="123" y="250" fill="#94A3B8" font-size="11" text-anchor="middle">Poster Finalis</text>
+  <text x="48" y="334" fill="#0E0E10" font-size="13" font-weight="700">Raka Pratama</text>
+  <text x="48" y="350" fill="#64748B" font-size="10">DKI Jakarta · 1.420 vote</text>
+  <rect x="48" y="362" width="150" height="36" rx="18" fill="#D8F75A"/>
+  <text x="123" y="384" fill="#0E0E10" font-size="11" font-weight="700" text-anchor="middle">Vote Sekarang →</text>
+
+  <!-- Card 2 -->
+  <rect x="222" y="156" width="174" height="256" rx="14" fill="#F1F5F9"/>
+  <rect x="230" y="164" width="158" height="150" rx="10" fill="#334155"/>
+  <rect x="238" y="172" width="42" height="20" rx="10" fill="#D8F75A"/>
+  <text x="259" y="185" fill="#0E0E10" font-size="9" font-weight="800" text-anchor="middle">#2</text>
+  <rect x="334" y="172" width="46" height="20" rx="10" fill="#FFFFFF"/>
+  <text x="357" y="185" fill="#0E0E10" font-size="9" font-weight="700" text-anchor="middle">CB-02</text>
+  <text x="309" y="250" fill="#CBD5E1" font-size="11" text-anchor="middle">Poster Finalis</text>
+  <text x="234" y="334" fill="#0E0E10" font-size="13" font-weight="700">Dimas Mahendra</text>
+  <text x="234" y="350" fill="#64748B" font-size="10">Bandung · 1.185 vote</text>
+  <rect x="234" y="362" width="150" height="36" rx="18" fill="#D8F75A"/>
+  <text x="309" y="384" fill="#0E0E10" font-size="11" font-weight="700" text-anchor="middle">Vote Sekarang →</text>
+
+  <!-- Card 3 -->
+  <rect x="408" y="156" width="174" height="256" rx="14" fill="#F1F5F9"/>
+  <rect x="416" y="164" width="158" height="150" rx="10" fill="#1E293B"/>
+  <rect x="424" y="172" width="42" height="20" rx="10" fill="#D8F75A"/>
+  <text x="445" y="185" fill="#0E0E10" font-size="9" font-weight="800" text-anchor="middle">#3</text>
+  <rect x="520" y="172" width="46" height="20" rx="10" fill="#FFFFFF"/>
+  <text x="543" y="185" fill="#0E0E10" font-size="9" font-weight="700" text-anchor="middle">CB-03</text>
+  <text x="495" y="250" fill="#94A3B8" font-size="11" text-anchor="middle">Poster Finalis</text>
+  <text x="420" y="334" fill="#0E0E10" font-size="13" font-weight="700">Alvaro Putra</text>
+  <text x="420" y="350" fill="#64748B" font-size="10">Surabaya · 960 vote</text>
+  <rect x="420" y="362" width="150" height="36" rx="18" fill="#D8F75A"/>
+  <text x="495" y="384" fill="#0E0E10" font-size="11" font-weight="700" text-anchor="middle">Vote Sekarang →</text>
+
+  <!-- Disclaimer Bar -->
+  <rect x="36" y="432" width="546" height="92" rx="12" fill="#0E0E10"/>
+  <text x="54" y="456" fill="#D8F75A" font-size="11" font-weight="700">⚡ REAL-TIME LEADERBOARD &amp; SETTLEMENT GATEWAY</text>
+  <text x="54" y="476" fill="#FFFFFF" font-size="12">Total Suara Sah Masuk: 14.820 Vote (Cover Boy: 5.410 · Girl: 5.190 · Kids: 4.220)</text>
+  <text x="54" y="498" fill="#94A3B8" font-size="10">Suara hanya bertambah via Webhook PG (Midtrans/Xendit) terverifikasi · Vote bersifat dukungan publik.</text>
+
+  <!-- Right: 4-Step Checkout Modal Preview -->
+  <rect x="618" y="92" width="326" height="452" rx="18" fill="#0E0E10"/>
+  <text x="640" y="122" fill="#D8F75A" font-size="10" font-weight="700">CHECKOUT MODAL (ZERO-LOGIN · 4 LANGKAH)</text>
+  <text x="640" y="144" fill="#FFFFFF" font-size="16" font-weight="700">Vote untuk Raka Pratama</text>
+  <text x="640" y="162" fill="#94A3B8" font-size="11">Rp 5.000 / vote · Paket cepat:</text>
+
+  <rect x="640" y="176" width="88" height="48" rx="10" fill="#1E293B"/>
+  <text x="684" y="198" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">10 Vote</text>
+  <text x="684" y="214" fill="#94A3B8" font-size="9" text-anchor="middle">Rp 50.000</text>
+
+  <rect x="736" y="176" width="88" height="48" rx="10" fill="#D8F75A"/>
+  <text x="780" y="198" fill="#0E0E10" font-size="13" font-weight="800" text-anchor="middle">25 Vote ★</text>
+  <text x="780" y="214" fill="#0E0E10" font-size="9" text-anchor="middle">Rp 125.000</text>
+
+  <rect x="832" y="176" width="90" height="48" rx="10" fill="#1E293B"/>
+  <text x="877" y="198" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">100 Vote</text>
+  <text x="877" y="214" fill="#94A3B8" font-size="9" text-anchor="middle">Rp 500.000</text>
+
+  <text x="640" y="248" fill="#94A3B8" font-size="10">DATA PENDUKUNG (UNTUK BUKTI VOTE WA/EMAIL)</text>
+  <rect x="640" y="256" width="282" height="32" rx="8" fill="#1E293B"/>
+  <text x="652" y="276" fill="#FFFFFF" font-size="11">Nama: Nadia Putri · WA: 0812-xxxx-xxxx</text>
+
+  <text x="640" y="312" fill="#94A3B8" font-size="10">METODE PEMBAYARAN (TIMER 15:00)</text>
+  <rect x="640" y="320" width="136" height="36" rx="8" fill="#0B6FE0"/>
+  <text x="708" y="342" fill="#FFFFFF" font-size="11" font-weight="700" text-anchor="middle">QRIS Instan</text>
+  <rect x="786" y="320" width="136" height="36" rx="8" fill="#1E293B"/>
+  <text x="854" y="342" fill="#CBD5E1" font-size="11" text-anchor="middle">VA BNI / BCA</text>
+
+  <rect x="640" y="374" width="282" height="72" rx="10" fill="#1E293B"/>
+  <text x="654" y="396" fill="#94A3B8" font-size="10">Subtotal 25 Vote</text>
+  <text x="908" y="396" fill="#FFFFFF" font-size="11" text-anchor="end">Rp 125.000</text>
+  <text x="654" y="414" fill="#94A3B8" font-size="10">Biaya Admin QRIS (0.7%)</text>
+  <text x="908" y="414" fill="#FFFFFF" font-size="11" text-anchor="end">Rp 875</text>
+  <text x="654" y="434" fill="#D8F75A" font-size="12" font-weight="700">Total Bayar</text>
+  <text x="908" y="434" fill="#D8F75A" font-size="13" font-weight="800" text-anchor="end">Rp 125.875</text>
+
+  <rect x="640" y="464" width="282" height="48" rx="24" fill="#D8F75A"/>
+  <text x="781" y="493" fill="#0E0E10" font-size="13" font-weight="800" text-anchor="middle">Bayar &amp; Kirim Dukungan →</text>
+</svg>

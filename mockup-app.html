@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Interactive Prototype — Majalah MODEL Indonesia (Multi-Page CMS &amp; Paid Voting)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --sky1: #0b6fe0;
+    --sky2: #2c8ff0;
+    --sky3: #7cc0ff;
+    --lime: #d8f75a;
+    --ink: #0e0e10;
+    --soft: #f1f3f5;
+    --line: #e4e7ec;
+    --muted: #64748b;
+    --r: 20px;
+    --sans: "Inter Tight", system-ui, -apple-system, sans-serif;
+    --mono: "JetBrains Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--sans); background: #f8fafc; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+
+  /* ===== PROTO TOP BAR ===== */
+  .proto-bar {
+    position: sticky; top: 0; z-index: 200;
+    background: #0f172a; color: #fff; padding: 10px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    border-bottom: 1px solid #1e293b;
+  }
+  .proto-bar .brand { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; }
+  .proto-bar .pill-tag { background: var(--lime); color: var(--ink); padding: 3px 9px; border-radius: 999px; font-family: var(--mono); font-size: 10px; font-weight: 700; }
+  .mode-switch { display: flex; background: #1e293b; border-radius: 999px; padding: 3px; gap: 4px; }
+  .mode-switch button {
+    border: 0; background: transparent; color: #cbd5e1; padding: 7px 14px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; transition: .2s;
+  }
+  .mode-switch button.active { background: var(--lime); color: var(--ink); }
+  .proto-hint { font-size: 11px; color: #94a3b8; }
+
+  /* ===== PUBLIC SHELL: STRICT SINGLE-ROW ANTI-WRAP NAVBAR ===== */
+  .pub-wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+  .pub-header-shell {
+    margin: 12px 12px 0; border-radius: 22px;
+    background: linear-gradient(135deg, var(--sky1), var(--sky2) 60%, var(--sky3));
+    color: #fff; padding: 14px 20px; position: relative; z-index: 50;
+    box-shadow: 0 12px 30px rgba(11, 111, 224, .22);
+  }
+  .navbar-3zone {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    flex-wrap: nowrap; min-height: 44px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; white-space: nowrap; }
+  .nav-logo .mark {
+    width: 34px; height: 34px; border-radius: 9px; background: #fff; color: var(--sky1);
+    display: grid; place-items: center; font-weight: 800; font-size: 18px;
+  }
+  .nav-logo span { font-weight: 700; font-size: 16px; letter-spacing: -.02em; }
+  .nav-logo small { display: block; font-family: var(--mono); font-size: 9px; opacity: .85; letter-spacing: .12em; }
+
+  .nav-center {
+    flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: center;
+    gap: 6px; flex-wrap: nowrap; overflow: visible;
+  }
+  .nav-item {
+    position: relative; flex-shrink: 0; white-space: nowrap;
+  }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 8px 12px; border-radius: 999px; font-family: var(--mono); font-size: 11px;
+    letter-spacing: .08em; text-transform: uppercase; color: #fff; background: transparent;
+    border: 0; white-space: nowrap; transition: .18s;
+  }
+  .nav-link:hover, .nav-link.active { background: rgba(255,255,255,.18); }
+  .nav-link.more-btn { background: rgba(14,14,16,.28); color: var(--lime); font-weight: 700; }
+
+  .dd-panel {
+    position: absolute; top: calc(100% + 8px); left: 0; min-width: 210px;
+    background: #fff; color: var(--ink); border-radius: 14px; padding: 6px;
+    box-shadow: 0 20px 44px rgba(0,0,0,.22); display: none; z-index: 90;
+  }
+  .nav-item:hover > .dd-panel, .nav-item.open > .dd-panel { display: block; }
+  .dd-panel.align-right { left: auto; right: 0; }
+  .dd-panel button {
+    display: flex; width: 100%; justify-content: space-between; align-items: center;
+    border: 0; background: transparent; padding: 9px 12px; border-radius: 9px;
+    font-size: 12px; font-weight: 500; text-align: left; color: var(--ink);
+  }
+  .dd-panel button:hover { background: var(--soft); }
+
+  .nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; white-space: nowrap; }
+  .btn-cta {
+    display: inline-flex; align-items: center; gap: 8px; background: var(--lime); color: var(--ink);
+    border: 0; border-radius: 999px; padding: 6px 6px 6px 16px;
+    font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .btn-cta .arr { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--lime); display: grid; place-items: center; }
+  .burger-btn {
+    display: none; border: 0; background: rgba(255,255,255,.18); color: #fff;
+    width: 38px; height: 38px; border-radius: 10px; font-size: 18px;
+  }
+  @media (max-width: 960px) {
+    .nav-center { display: none; }
+    .burger-btn { display: grid; place-items: center; }
+  }
+
+  /* Mobile Drawer */
+  .mobile-drawer {
+    display: none; position: fixed; inset: 0; z-index: 250; background: rgba(15,23,42,.55);
+  }
+  .mobile-drawer.open { display: flex; justify-content: flex-end; }
+  .drawer-box {
+    width: min(320px, 86vw); height: 100%; background: #fff; padding: 20px; overflow: auto;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .drawer-box button.d-item {
+    width: 100%; text-align: left; padding: 12px 14px; border-radius: 10px; border: 0;
+    background: var(--soft); font-weight: 600; font-size: 14px;
+  }
+
+  /* ===== PUBLIC SECTIONS ===== */
+  .pub-section { padding: 48px 0; }
+  .hero-box {
+    margin: 12px; border-radius: 24px; padding: 48px 36px;
+    background: linear-gradient(160deg, var(--sky1), var(--sky2) 55%, var(--sky3));
+    color: #fff; display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.18);
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; margin-bottom: 16px;
+  }
+  .hero-badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); display: inline-block; }
+  .hero-box h1 { font-size: clamp(32px, 4.5vw, 54px); line-height: 1.04; letter-spacing: -.04em; margin-bottom: 14px; }
+  .hero-box p { font-size: 15px; line-height: 1.6; opacity: .92; max-width: 520px; margin-bottom: 22px; }
+  .hero-covers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .hero-covers img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 12px; box-shadow: 0 16px 32px rgba(0,0,0,.28); }
+  @media (max-width: 820px) { .hero-box { grid-template-columns: 1fr; padding: 28px 20px; } }
+
+  .ticker-strip {
+    background: var(--ink); color: var(--lime); padding: 10px 20px; margin: 12px; border-radius: 14px;
+    font-family: var(--mono); font-size: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; gap: 12px; flex-wrap: wrap; }
+  .section-head .eyebrow { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--sky1); margin-bottom: 6px; }
+  .section-head h2 { font-size: clamp(24px, 3vw, 36px); letter-spacing: -.03em; }
+
+  .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .cards-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  @media (max-width: 820px) { .cards-3, .cards-2 { grid-template-columns: 1fr; } }
+
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+  .card img.thumb { width: 100%; height: 200px; object-fit: cover; object-position: top; }
+  .card .bd { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .badge { display: inline-block; width: max-content; background: var(--lime); color: var(--ink); font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .badge.blue { background: #e0f2fe; color: #0369a1; }
+  .card h3 { font-size: 18px; line-height: 1.25; }
+  .card p { font-size: 13px; color: #475569; line-height: 1.55; }
+
+  .vote-layout { display: grid; grid-template-columns: 1fr 300px; gap: 18px; align-items: start; }
+  @media (max-width: 900px) { .vote-layout { grid-template-columns: 1fr; } }
+  .leaderboard { background: var(--ink); color: #fff; border-radius: 20px; padding: 22px; }
+  .lb-total { background: var(--lime); color: var(--ink); border-radius: 14px; padding: 14px; margin: 14px 0; display: flex; justify-content: space-between; align-items: center; }
+  .lb-row { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; }
+
+  .pub-footer {
+    margin: 24px 12px 16px; border-radius: 22px; background: linear-gradient(155deg, var(--sky1), #074799);
+    color: #fff; padding: 36px 28px;
+  }
+  .pub-footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
+  @media (max-width: 760px) { .pub-footer-grid { grid-template-columns: 1fr; } }
+
+  /* ===== ADMIN CMS SHELL (/admin) ===== */
+  .admin-login-wrap { max-width: 440px; margin: 56px auto; background: #fff; border-radius: 22px; padding: 32px; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(15,23,42,.08); }
+  .admin-shell { display: grid; grid-template-columns: 248px 1fr; min-height: calc(100vh - 54px); }
+  @media (max-width: 900px) { .admin-shell { grid-template-columns: 1fr; } }
+  .admin-side { background: #111827; color: #e2e8f0; padding: 18px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .admin-side .role-box { background: #1e293b; border-radius: 12px; padding: 12px; margin-bottom: 10px; font-size: 12px; }
+  .admin-side button.nav-btn {
+    width: 100%; text-align: left; border: 0; background: transparent; color: #cbd5e1;
+    padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 500;
+  }
+  .admin-side button.nav-btn.active { background: var(--sky1); color: #fff; font-weight: 700; }
+  .admin-main { padding: 24px; background: #f1f5f9; }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+  .panel h3 { font-size: 16px; margin-bottom: 12px; }
+  .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .inp { width: 100%; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 13px; }
+  .btn-primary { background: var(--sky1); color: #fff; border: 0; border-radius: 10px; padding: 9px 16px; font-size: 12px; font-weight: 700; }
+  .btn-lime { background: var(--lime); color: var(--ink); border: 0; border-radius: 10px; padding: 9px 16px; font-size: 12px; font-weight: 700; }
+  .btn-soft { background: #e2e8f0; color: var(--ink); border: 0; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 600; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .tbl th, .tbl td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+  .tbl th { font-size: 11px; text-transform: uppercase; color: var(--muted); }
+
+  /* Modal Vote */
+  .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.6); display: none; place-items: center; z-index: 300; padding: 16px; }
+  .modal-bg.open { display: grid; }
+  .modal-card { background: #fff; border-radius: 22px; width: min(500px, 100%); padding: 24px; max-height: 92vh; overflow: auto; }
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; background: var(--ink); color: var(--lime);
+    padding: 12px 18px; border-radius: 12px; font-size: 13px; font-weight: 600; z-index: 400;
+    opacity: 0; pointer-events: none; transition: .25s;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- ===== TOP SWITCHER BAR ===== -->
+<div class="proto-bar">
+  <div class="brand">
+    <span class="pill-tag">INTERACTIVE MOCKUP</span>
+    <span>Majalah MODEL Indonesia (YAPMI) — Multi-Page CMS</span>
+  </div>
+  <div class="mode-switch">
+    <button id="btnModePub" class="active" onclick="switchMode('public')">🌐 Portal Publik</button>
+    <button id="btnModeAdmin" onclick="switchMode('admin')">🔒 Backoffice /admin</button>
+  </div>
+  <div class="proto-hint">Ubah menu, halaman, tema di <b>/admin</b> → langsung update di Portal Publik!</div>
+</div>
+
+<!-- ===== VIEW 1: PUBLIC MULTI-PAGE PORTAL ===== -->
+<div id="viewPublic">
+  <header class="pub-header-shell">
+    <div class="navbar-3zone" id="navbar3Zone">
+      <a href="#" class="nav-logo" onclick="event.preventDefault();goPage('home')">
+        <div class="mark">M</div>
+        <div>
+          <span id="pubSiteName">Majalah MODEL</span>
+          <small id="pubTagline">TOP &amp; KEREN · EST 1986</small>
+        </div>
+      </a>
+      <nav class="nav-center" id="pubNavCenter" aria-label="Navigasi Utama"></nav>
+      <div class="nav-right">
+        <button class="btn-cta" id="pubHeaderCta" onclick="goPage('vote')">
+          <span id="pubCtaLabel">Vote Sekarang</span><span class="arr">→</span>
+        </button>
+        <button class="burger-btn" onclick="toggleDrawer(true)" aria-label="Buka Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="pubPageRoot"></div>
+
+  <footer class="pub-footer">
+    <div class="pub-wrap pub-footer-grid">
+      <div>
+        <h3 style="margin-bottom:8px">Majalah MODEL Indonesia</h3>
+        <p style="font-size:13px;opacity:.9;line-height:1.6">Yayasan Pembina Model Indonesia (YAPMI) · PT Rumah Produksi Yapmi Film. Jl. Balap Sepeda No. 3 Lt. 3, Gedung Pemuda KNPI, Velodrome Jakarta 13220.</p>
+      </div>
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;opacity:.75;margin-bottom:8px">HALAMAN AKTIF (CMS)</div>
+        <div id="pubFooterLinks" style="display:flex;flex-direction:column;gap:6px;font-size:13px"></div>
+      </div>
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;opacity:.75;margin-bottom:8px">REKENING RESMI YAPMI</div>
+        <p style="font-size:13px;opacity:.9;line-height:1.5">BNI KCU Pemuda Rawamangun<br/>No. Rek: <b>5555.12345.7</b><br/>a.n. Yayasan Pembina Model Indonesia</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Mobile Drawer -->
+<div class="mobile-drawer" id="mobileDrawer" onclick="if(event.target===this)toggleDrawer(false)">
+  <div class="drawer-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <b>Menu Navigasi</b>
+      <button class="btn-soft" onclick="toggleDrawer(false)">✕</button>
+    </div>
+    <div id="drawerItems" style="display:flex;flex-direction:column;gap:6px"></div>
+  </div>
+</div>
+
+<!-- ===== VIEW 2: /ADMIN CMS ===== -->
+<div id="viewAdmin" style="display:none">
+  <div id="adminLoginBox" class="admin-login-wrap">
+    <span class="badge" style="margin-bottom:10px">CMS AUTH · /admin/login</span>
+    <h2 style="margin-bottom:6px">Login Backoffice Redaksi</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:18px">Pilih peran demo untuk menguji isolasi menu RBAC di <code>/admin</code>:</p>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button class="btn-primary" onclick="loginAdmin('SUPER_ADMIN')">👑 Login sebagai SUPER_ADMIN (Full CMS, Menu, Tema, User)</button>
+      <button class="btn-lime" onclick="loginAdmin('EDITOR_REDAKSI')">✍️ Login sebagai EDITOR_REDAKSI (Halaman, Berita, Cover, Academy)</button>
+      <button class="btn-soft" style="padding:10px 16px;font-size:12px" onclick="loginAdmin('EVENT_FINANCE')">💳 Login sebagai EVENT_FINANCE (Kampanye &amp; Rekonsiliasi Vote)</button>
+    </div>
+  </div>
+
+  <div id="adminAppBox" class="admin-shell" style="display:none">
+    <aside class="admin-side">
+      <div class="role-box">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--lime)" id="admRoleBadge">SUPER_ADMIN</div>
+        <div style="font-weight:700;margin-top:2px" id="admUserName">Iwan Setiawan Masse</div>
+        <button class="btn-soft" style="margin-top:8px;width:100%" onclick="logoutAdmin()">Keluar / Ganti Role</button>
+      </div>
+      <div id="adminSideNav" style="display:flex;flex-direction:column;gap:4px"></div>
+    </aside>
+    <main class="admin-main" id="adminMain"></main>
+  </div>
+</div>
+
+<!-- ===== MODAL PAID VOTING ===== -->
+<div class="modal-bg" id="voteModal" onclick="if(event.target===this)closeVoteModal()">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <span class="badge">PAID VOTING · ZERO-LOGIN CHECKOUT</span>
+      <button class="btn-soft" onclick="closeVoteModal()">✕</button>
+    </div>
+    <h3 id="vmTarget" style="font-size:20px;margin-bottom:6px"></h3>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:14px">Harga Rp 5.000 / vote · Admin QRIS 0.7% · Timer 15:00</p>
+    <div class="form-row">
+      <div>
+        <label style="font-size:11px;font-weight:700">Jumlah Vote</label>
+        <select id="vmQty" class="inp" onchange="updateVoteTotal()">
+          <option value="5">5 Vote (Rp 25.000)</option>
+          <option value="10">10 Vote (Rp 50.000)</option>
+          <option value="25" selected>25 Vote — Populer (Rp 125.000)</option>
+          <option value="100">100 Vote (Rp 500.000)</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:11px;font-weight:700">Metode Pembayaran</label>
+        <select id="vmMethod" class="inp">
+          <option value="QRIS">QRIS Instan</option>
+          <option value="VA_BNI">Virtual Account BNI</option>
+          <option value="EWALLET_GOPAY">GoPay / OVO / DANA</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <input id="vmVoterName" class="inp" placeholder="Nama Pendukung" value="Nadia Putri" />
+      <input id="vmVoterWa" class="inp" placeholder="No. WhatsApp" value="081288990011" />
+    </div>
+    <div style="background:var(--soft);padding:12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;margin:10px 0 14px">
+      <span style="font-size:13px">Total Bayar (+Admin PG)</span>
+      <b id="vmTotal" style="font-size:18px">Rp 125.875</b>
+    </div>
+    <button class="btn-lime" style="width:100%;padding:13px;font-size:13px" onclick="submitVoteOrder()">Simulasi Bayar &amp; Trigger Webhook PG ✓</button>
+    <p style="font-size:11px;color:var(--muted);margin-top:10px;text-align:center">Vote bersifat dukungan publik, bukan satu-satunya penentu juara utama.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ASSET = 'references/magazines/assets/';
+
+/* ===== SINGLE SOURCE OF TRUTH STATE (Matches 00-data-dictionary.md) ===== */
+const STATE = {
+  mode: 'public',
+  currentSlug: 'home',
+  adminRole: null,
+  adminTab: 'menus',
+  site: {
+    siteName: 'Majalah MODEL',
+    tagline: 'TOP & KEREN · EST 1986',
+    ctaLabel: 'Vote Sekarang',
+    ticker: 'Ikutilah Pemilihan Indonesia Top Model 2027 · Audisi Cover Boy, Cover Girl & Cover Kids 2027 Dibuka!',
+    theme: { sky1: '#0b6fe0', sky2: '#2c8ff0', sky3: '#7cc0ff', lime: '#d8f75a' }
+  },
+  menus: [
+    { id: 'm1', label: 'Beranda', slug: 'home', pinned: true, visible: true },
+    { id: 'm2', label: 'Cover', slug: 'cover', pinned: true, visible: true },
+    { id: 'm3', label: 'Vote Cover', slug: 'vote', pinned: true, visible: true },
+    { id: 'm4', label: 'Berita', slug: 'berita', pinned: false, visible: true },
+    { id: 'm5', label: 'ITM 2027', slug: 'itm', pinned: false, visible: true },
+    { id: 'm6', label: 'YAPMI ▾', slug: 'academy', pinned: false, visible: true, children: [
+      { label: 'Indonesia Top Model 2027', slug: 'itm' },
+      { label: 'YAPMI Academy', slug: 'academy' }
+    ]},
+    { id: 'm7', label: 'Tentang', slug: 'tentang', pinned: false, visible: true }
+  ],
+  pages: [
+    {
+      slug: 'home', title: 'Beranda', status: 'PUBLISHED',
+      sections: [
+        { id: 's1', type: 'HERO_MAGAZINE', visible: true, heading: 'Majalah MODEL — Edisi November 2026', sub: 'Sejak 1986 mengangkat talenta muda Indonesia dari halaman majalah menuju panggung Nasional hingga Internasional.' },
+        { id: 's2', type: 'TICKER_STRIP', visible: true },
+        { id: 's3', type: 'COVER_FEATURED', visible: true },
+        { id: 's4', type: 'NEWS_GRID', visible: true },
+        { id: 's5', type: 'PARTNER_PROMO', visible: true }
+      ]
+    },
+    { slug: 'cover', title: 'Arsip Cover', status: 'PUBLISHED', sections: [{ id: 'c1', type: 'COVER_FEATURED', visible: true }] },
+    { slug: 'berita', title: 'Portal Berita', status: 'PUBLISHED', sections: [{ id: 'b1', type: 'NEWS_GRID', visible: true }] },
+    { slug: 'vote', title: 'Pemilihan Cover & Vote', status: 'PUBLISHED', sections: [{ id: 'v1', type: 'VOTE_PANEL', visible: true }] },
+    { slug: 'itm', title: 'Indonesia Top Model 2027', status: 'PUBLISHED', sections: [{ id: 'i1', type: 'ITM_SHOWCASE', visible: true }] },
+    { slug: 'academy', title: 'YAPMI Academy', status: 'PUBLISHED', sections: [{ id: 'a1', type: 'ACADEMY_CLASSES', visible: true }] },
+    { slug: 'tentang', title: 'Tentang & Redaksi', status: 'PUBLISHED', sections: [{ id: 't1', type: 'RICH_TEXT_EDITORIAL', visible: true, heading: 'Tentang Majalah MODEL Indonesia & YAPMI', body: 'Didirikan sejak 1986 oleh Yayasan Pembina Model Indonesia (YAPMI), Majalah MODEL Indonesia meliput Fashion, Lifestyle, Sports, Wisata, dan Budaya serta melahirkan banyak bintang nasional melalui ajang Cover Boy, Cover Girl, Cover Kids, dan Indonesia Top Model.' }] }
+  ],
+  articles: [
+    { title: 'Guratan Batu Bara Kalimantan Timur Menjelma Motif Batik Koleksi Ratie', cat: 'Fashion', date: '25 Nov 2026', img: 'fashion-ratie-batubara.jpg', excerpt: 'Koleksi GUBARA karya Surati tampil memukau di runway MOVEFEST 2026 Ciputra Artpreneur Jakarta.' },
+    { title: 'Agnez Mo Cetak Sejarah, Figur Lilinnya Hadir di Madame Tussauds Hollywood', cat: 'Artis Penyanyi', date: '24 Nov 2026', img: 'artis-agnez.jpg', excerpt: 'Selebritas Indonesia pertama yang memiliki figur lilin resmi di Hollywood Walk of Fame.' },
+    { title: 'Mahalini Rilis Single Baru “Percuma”, Ceritakan Cinta Tak Terucap', cat: 'Artis Penyanyi', date: '24 Nov 2026', img: 'artis-mahalini.jpg', excerpt: 'Lagu balada emosional yang menjadi kelanjutan kesuksesan konser album KOMA di Istora Senayan.' }
+  ],
+  contestants: [
+    { id: 'CB-01', name: 'Raka Pratama', cat: 'COVER_BOY', city: 'DKI Jakarta', votes: 1420, img: 'vote-boy-1.jpg' },
+    { id: 'CB-02', name: 'Dimas Mahendra', cat: 'COVER_BOY', city: 'Bandung', votes: 1185, img: 'vote-boy-2.jpg' },
+    { id: 'CG-01', name: 'Aurelia Kinanti', cat: 'COVER_GIRL', city: 'Surabaya', votes: 1510, img: 'vote-girl-1.jpg' },
+    { id: 'CG-02', name: 'Nayla Azzahra', cat: 'COVER_GIRL', city: 'Medan', votes: 1090, img: 'vote-girl-2.jpg' },
+    { id: 'CK-01', name: 'Andreena Mikhayla', cat: 'COVER_KIDS', city: 'Jakarta', votes: 980, img: 'vote-kids-1.jpg' }
+  ],
+  voteOrders: [
+    { code: 'VOTE-202611-009412', contestant: 'Raka Pratama (CB-01)', voter: 'Sinta Dewi', qty: 25, total: 125875, method: 'QRIS', status: 'PAID' },
+    { code: 'VOTE-202611-009411', contestant: 'Aurelia Kinanti (CG-01)', voter: 'Budi H.', qty: 50, total: 251750, method: 'VA_BNI', status: 'PAID' }
+  ],
+  auditLogs: [
+    { time: '09:12', role: 'SUPER_ADMIN', action: 'INIT_CMS_SEED', detail: 'Inisialisasi 7 halaman dinamis & guardrail navbar anti-wrap' }
+  ],
+  activeVoteCat: 'COVER_BOY',
+  selectedContestantId: null
+};
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function addAudit(action, detail) {
+  const now = new Date();
+  const hhmm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  STATE.auditLogs.unshift({ time: hhmm, role: STATE.adminRole || 'SYSTEM', action, detail });
+}
+
+/* ===== MODE SWITCH ===== */
+function switchMode(mode) {
+  STATE.mode = mode;
+  document.getElementById('btnModePub').classList.toggle('active', mode === 'public');
+  document.getElementById('btnModeAdmin').classList.toggle('active', mode === 'admin');
+  document.getElementById('viewPublic').style.display = mode === 'public' ? 'block' : 'none';
+  document.getElementById('viewAdmin').style.display = mode === 'admin' ? 'block' : 'none';
+  if (mode === 'public') renderPublic();
+  else renderAdmin();
+}
+
+/* ===== PRIORITY+ ANTI-WRAP HORIZONTAL NAVBAR ===== */
+function renderPublicNavbar() {
+  document.getElementById('pubSiteName').textContent = STATE.site.siteName;
+  document.getElementById('pubTagline').textContent = STATE.site.tagline;
+  document.getElementById('pubCtaLabel').textContent = STATE.site.ctaLabel;
+
+  const nav = document.getElementById('pubNavCenter');
+  const visibleMenus = STATE.menus.filter(m => m.visible);
+  // Estimate max visible slots based on container width so it NEVER wraps!
+  const availWidth = nav.clientWidth || 640;
+  const maxSlots = Math.max(2, Math.floor((availWidth - 115) / 112));
+
+  // Pinned items stay first; overflow goes cleanly into "Lainnya ▾"
+  const pinned = visibleMenus.filter(m => m.pinned);
+  const unpinned = visibleMenus.filter(m => !m.pinned);
+  const ordered = [...pinned, ...unpinned];
+  const primary = ordered.slice(0, maxSlots);
+  const overflow = ordered.slice(maxSlots);
+
+  nav.innerHTML = primary.map(m => {
+    const active = STATE.currentSlug === m.slug ? 'active' : '';
+    if (m.children && m.children.length) {
+      return `<div class="nav-item">
+        <button class="nav-link ${active}" onclick="goPage('${m.slug}')">${m.label}</button>
+        <div class="dd-panel">${m.children.map(c => `<button onclick="goPage('${c.slug}')">${c.label} <span>→</span></button>`).join('')}</div>
+      </div>`;
+    }
+    return `<div class="nav-item"><button class="nav-link ${active}" onclick="goPage('${m.slug}')">${m.label}</button></div>`;
+  }).join('') + (overflow.length ? `
+    <div class="nav-item">
+      <button class="nav-link more-btn">Lainnya ▾ (${overflow.length})</button>
+      <div class="dd-panel align-right">
+        ${overflow.map(m => `<button onclick="goPage('${m.slug}')">${m.label} <span>/${m.slug}</span></button>`).join('')}
+      </div>
+    </div>` : '');
+
+  // Drawer + Footer links
+  document.getElementById('drawerItems').innerHTML = visibleMenus.map(m =>
+    `<button class="d-item" onclick="goPage('${m.slug}');toggleDrawer(false)">${m.label}</button>`
+  ).join('');
+  document.getElementById('pubFooterLinks').innerHTML = STATE.pages.filter(p => p.status === 'PUBLISHED').map(p =>
+    `<a href="#" onclick="event.preventDefault();goPage('${p.slug}')">/${p.slug === 'home' ? '' : p.slug} — ${p.title}</a>`
+  ).join('');
+}
+
+function toggleDrawer(open) {
+  document.getElementById('mobileDrawer').classList.toggle('open', open);
+}
+
+function goPage(slug) {
+  STATE.currentSlug = slug;
+  renderPublic();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ===== RENDER PUBLIC STRUCTURED SECTIONS ===== */
+function renderSection(sec) {
+  if (!sec.visible) return '';
+  if (sec.type === 'HERO_MAGAZINE') {
+    return `<div class="hero-box">
+      <div>
+        <div class="hero-badge"><i></i>Dukungan finalis Cover 2027 dibuka</div>
+        <h1>${sec.heading || 'Majalah MODEL — Edisi November 2026'}</h1>
+        <p>${sec.sub || ''}</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn-cta" onclick="goPage('vote')">Dukung Finalis <span class="arr">→</span></button>
+          <button class="btn-soft" style="border-radius:999px;padding:10px 18px" onclick="goPage('berita')">Baca Berita Terbaru</button>
+        </div>
+      </div>
+      <div class="hero-covers">
+        <img src="${ASSET}cover-sorotan-2027.jpg" alt="Cover 2027" />
+        <img src="${ASSET}cover-sep-2026.jpg" alt="Cover Sep 2026" />
+        <img src="${ASSET}cover-agu-2026.jpg" alt="Cover Agu 2026" />
+      </div>
+    </div>`;
+  }
+  if (sec.type === 'TICKER_STRIP') {
+    return `<div class="ticker-strip">
+      <span>★ ${STATE.site.ticker}</span>
+      <a href="https://wa.me/6285280054476" target="_blank" style="background:var(--lime);color:var(--ink);padding:5px 12px;border-radius:999px;font-weight:700">Pasang Iklan WA ↗</a>
+    </div>`;
+  }
+  if (sec.type === 'COVER_FEATURED') {
+    return `<section class="pub-section"><div class="pub-wrap">
+      <div class="section-head"><div><div class="eyebrow">Arsip Cover</div><h2>Edisi Pilihan &amp; Sampul 2026–2027</h2></div></div>
+      <div class="cards-3">
+        <div class="card"><img class="thumb" style="height:280px" src="${ASSET}cover-sorotan-2027.jpg" /><div class="bd"><span class="badge">Edisi Spesial 2027</span><h3>Sampul Cover 2027</h3><p>Iwan Setiawan Masse &amp; Dr. dr. Suci Budhiani.</p></div></div>
+        <div class="card"><img class="thumb" style="height:280px" src="${ASSET}cover-sep-2026.jpg" /><div class="bd"><span class="badge blue">September 2026</span><h3>Grand Final Juara 2026</h3><p>Para pemenang Cover Boy, Cover Girl &amp; Cover Kids 2026.</p></div></div>
+        <div class="card"><img class="thumb" style="height:280px" src="${ASSET}cover-jul-2026.jpg" /><div class="bd"><span class="badge blue">Juli 2026</span><h3>Arsip Edisi Juli 2026</h3><p>Liputan fashion, gaya hidup &amp; profil talenta muda.</p></div></div>
+      </div>
+    </div></section>`;
+  }
+  if (sec.type === 'NEWS_GRID') {
+    return `<section class="pub-section"><div class="pub-wrap">
+      <div class="section-head"><div><div class="eyebrow">Portal Berita</div><h2>Kabar Terkini dari Dunia Mode</h2></div></div>
+      <div class="cards-3">
+        ${STATE.articles.map(a => `<article class="card">
+          <img class="thumb" src="${ASSET}${a.img}" onerror="this.style.background='#cbd5e1'" />
+          <div class="bd"><span class="badge blue">${a.cat} · ${a.date}</span><h3>${a.title}</h3><p>${a.excerpt}</p></div>
+        </article>`).join('')}
+      </div>
+    </div></section>`;
+  }
+  if (sec.type === 'VOTE_PANEL') {
+    const filtered = STATE.contestants.filter(c => c.cat === STATE.activeVoteCat).sort((a,b) => b.votes - a.votes);
+    const totalAll = STATE.contestants.reduce((s,c) => s + c.votes, 0);
+    return `<section class="pub-section"><div class="pub-wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">Pemilihan Cover 2027</div><h2>Dukung Cover Favoritmu</h2></div>
+        <div style="display:flex;gap:6px">
+          ${['COVER_BOY','COVER_GIRL','COVER_KIDS'].map(k => `<button class="${STATE.activeVoteCat===k?'btn-primary':'btn-soft'}" onclick="STATE.activeVoteCat='${k}';renderPublic()">${k.replace('_',' ')}</button>`).join('')}
+        </div>
+      </div>
+      <div class="vote-layout">
+        <div class="cards-2">
+          ${filtered.map((c, idx) => `<div class="card">
+            <img class="thumb" style="height:260px" src="${ASSET}${c.img}" />
+            <div class="bd">
+              <div style="display:flex;justify-content:space-between;align-items:center"><span class="badge">#${idx+1} · ${c.id}</span><b>${c.votes.toLocaleString('id-ID')} vote</b></div>
+              <h3>${c.name}</h3>
+              <p>${c.city}</p>
+              <button class="btn-lime" style="margin-top:6px" onclick="openVoteModal('${c.id}')">Vote Sekarang →</button>
+            </div>
+          </div>`).join('')}
+        </div>
+        <aside class="leaderboard">
+          <div style="font-family:var(--mono);font-size:10px;opacity:.7">LIVE LEADERBOARD</div>
+          <h3 style="margin-top:4px">Semua Cover 2027</h3>
+          <div class="lb-total"><span>Total Suara Sah</span><b style="font-size:22px">${totalAll.toLocaleString('id-ID')}</b></div>
+          ${STATE.contestants.slice().sort((a,b)=>b.votes-a.votes).slice(0,5).map((c,i)=>`<div class="lb-row"><span>#${i+1} ${c.name}</span><b>${c.votes.toLocaleString('id-ID')}</b></div>`).join('')}
+        </aside>
+      </div>
+    </div></section>`;
+  }
+  if (sec.type === 'ITM_SHOWCASE') {
+    return `<section class="pub-section"><div class="pub-wrap">
+      <div class="section-head"><div><div class="eyebrow">Event Utama YAPMI</div><h2>Indonesia Top Model 2027 — Golden Ticket</h2></div></div>
+      <div class="cards-2">
+        <div class="card"><img class="thumb" style="height:340px" src="${ASSET}itm-poster-jakarta.jpg" /><div class="bd"><span class="badge">30–31 Januari 2027</span><h3>Lippo Mall Nusantara, DKI Jakarta</h3><p>Terbuka untuk 38 provinsi: Peragawan &amp; Peragawati (15–27 th) serta Junior Mom &amp; Kids (3–14 th).</p></div></div>
+        <div class="card" style="padding:24px;justify-content:center;gap:14px">
+          <span class="badge">★ GOLDEN TICKET</span>
+          <h3>Lolos Audisi, Raih Golden Ticket ke Grand Final!</h3>
+          <p>Pendaftaran daring dan luring dibuka di tingkat provinsi, kota, dan kabupaten. Kelola jadwal countdown, persyaratan, dan materi poster langsung dari <b>/admin/events</b>.</p>
+          <a class="btn-lime" style="width:max-content" href="https://wa.me/6281225955584" target="_blank">Daftar via Sekretariat YAPMI ↗</a>
+        </div>
+      </div>
+    </div></section>`;
+  }
+  if (sec.type === 'ACADEMY_CLASSES') {
+    return `<section class="pub-section"><div class="pub-wrap">
+      <div class="section-head"><div><div class="eyebrow">YAPMI Academy</div><h2>Kelas Modeling Setiap Sabtu</h2></div></div>
+      <div class="cards-2">
+        <div class="card"><img class="thumb" style="height:260px" src="${ASSET}academy-basic.jpg" /><div class="bd"><span class="badge">Model Basic Class</span><h3>Sabtu 13.00–15.00 WIB</h3><p>Public speaking, catwalk dasar, foto iklan &amp; percaya diri depan kamera. Promo gratis seragam + diskon 12%.</p></div></div>
+        <div class="card"><img class="thumb" style="height:260px" src="${ASSET}academy-advanced.jpg" /><div class="bd"><span class="badge blue">Model Advanced Class</span><h3>Sabtu 14.00–16.00 WIB</h3><p>Acting class, fashion catwalk profesional, &amp; studio photo session bersama pembina YAPMI.</p></div></div>
+      </div>
+    </div></section>`;
+  }
+  if (sec.type === 'PARTNER_PROMO') {
+    return `<section class="pub-section"><div class="pub-wrap">
+      <div class="card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <img style="width:100%;height:100%;min-height:240px;object-fit:cover" src="${ASSET}skincare-dr-suci.jpg" />
+        <div class="bd" style="padding:28px;justify-content:center">
+          <span class="badge">Mitra Edisi</span>
+          <h3 style="font-size:26px">dr. Suci Skin Care — Semua Bisa Glowing</h3>
+          <p>Rangkaian perawatan kulit berjerawat: Clear &amp; Fresh Facial Wash, Acne Bye-Bye Serum, Acne Defense Moisturizer, dan Clear Face Sunscreen.</p>
+          <div style="margin-top:8px"><a class="btn-lime" href="https://wa.me/6285280054476" target="_blank">Pesan via WhatsApp ↗</a></div>
+        </div>
+      </div>
+    </div></section>`;
+  }
+  return `<section class="pub-section"><div class="pub-wrap">
+    <div class="panel"><h3>${sec.heading || 'Konten Halaman Custom'}</h3><p style="font-size:14px;line-height:1.7;color:#334155">${sec.body || 'Blok editorial ini dibuat secara dinamis melalui Page Builder di /admin.'}</p></div>
+  </div></section>`;
+}
+
+function renderPublic() {
+  document.documentElement.style.setProperty('--sky1', STATE.site.theme.sky1);
+  document.documentElement.style.setProperty('--sky2', STATE.site.theme.sky2);
+  document.documentElement.style.setProperty('--sky3', STATE.site.theme.sky3);
+  document.documentElement.style.setProperty('--lime', STATE.site.theme.lime);
+
+  renderPublicNavbar();
+  const page = STATE.pages.find(p => p.slug === STATE.currentSlug) || STATE.pages[0];
+  document.getElementById('pubPageRoot').innerHTML = page.sections.map(renderSection).join('');
+}
+
+/* ===== PAID VOTING MODAL ===== */
+function openVoteModal(cid) {
+  STATE.selectedContestantId = cid;
+  const c = STATE.contestants.find(x => x.id === cid);
+  document.getElementById('vmTarget').textContent = `${c.name} (${c.id} · ${c.city})`;
+  updateVoteTotal();
+  document.getElementById('voteModal').classList.add('open');
+}
+function closeVoteModal() { document.getElementById('voteModal').classList.remove('open'); }
+function updateVoteTotal() {
+  const qty = Number(document.getElementById('vmQty').value);
+  const sub = qty * 5000;
+  const fee = Math.round(sub * 0.007);
+  document.getElementById('vmTotal').textContent = 'Rp ' + (sub + fee).toLocaleString('id-ID');
+}
+function submitVoteOrder() {
+  const c = STATE.contestants.find(x => x.id === STATE.selectedContestantId);
+  const qty = Number(document.getElementById('vmQty').value);
+  const sub = qty * 5000;
+  const total = sub + Math.round(sub * 0.007);
+  const voter = document.getElementById('vmVoterName').value || 'Pendukung';
+  const method = document.getElementById('vmMethod').value;
+  c.votes += qty;
+  const code = 'VOTE-202611-' + String(Math.floor(100000 + Math.random()*899999));
+  STATE.voteOrders.unshift({ code, contestant: `${c.name} (${c.id})`, voter, qty, total, method, status: 'PAID' });
+  addAudit('WEBHOOK_VOTE_PAID', `${code} · +${qty} vote ke ${c.name}`);
+  closeVoteModal();
+  renderPublic();
+  showToast(`✓ Webhook PG Valid! +${qty} vote masuk untuk ${c.name}`);
+}
+
+/* ===== ADMIN CMS (/admin) ===== */
+const ADMIN_MENUS = [
+  { id: 'menus', label: '🧭 Menu & Anti-Wrap', roles: ['SUPER_ADMIN', 'EDITOR_REDAKSI'] },
+  { id: 'pages', label: '🧩 Halaman & Blocks', roles: ['SUPER_ADMIN', 'EDITOR_REDAKSI'] },
+  { id: 'theme', label: '🎨 Tema, CTA & Ticker', roles: ['SUPER_ADMIN', 'EDITOR_REDAKSI'] },
+  { id: 'articles', label: '📰 Artikel Berita', roles: ['SUPER_ADMIN', 'EDITOR_REDAKSI'] },
+  { id: 'voting', label: '💳 Transaksi Vote (PG)', roles: ['SUPER_ADMIN', 'EVENT_FINANCE'] },
+  { id: 'audit', label: '📜 Immutable Audit Log', roles: ['SUPER_ADMIN', 'EVENT_FINANCE'] }
+];
+
+function loginAdmin(role) {
+  STATE.adminRole = role;
+  const allowed = ADMIN_MENUS.filter(m => m.roles.includes(role));
+  STATE.adminTab = allowed[0].id;
+  addAudit('ADMIN_LOGIN', `Masuk ke /admin sebagai ${role}`);
+  renderAdmin();
+}
+function logoutAdmin() { STATE.adminRole = null; renderAdmin(); }
+
+function renderAdmin() {
+  const loggedIn = Boolean(STATE.adminRole);
+  document.getElementById('adminLoginBox').style.display = loggedIn ? 'none' : 'block';
+  document.getElementById('adminAppBox').style.display = loggedIn ? 'grid' : 'none';
+  if (!loggedIn) return;
+
+  const names = { SUPER_ADMIN: 'Iwan Setiawan Masse', EDITOR_REDAKSI: 'Sendy (Redaktur)', EVENT_FINANCE: 'Nur Jannah (Finance)' };
+  document.getElementById('admRoleBadge').textContent = STATE.adminRole;
+  document.getElementById('admUserName').textContent = names[STATE.adminRole];
+
+  const allowed = ADMIN_MENUS.filter(m => m.roles.includes(STATE.adminRole));
+  document.getElementById('adminSideNav').innerHTML = allowed.map(m =>
+    `<button class="nav-btn ${STATE.adminTab===m.id?'active':''}" onclick="STATE.adminTab='${m.id}';renderAdmin()">${m.label}</button>`
+  ).join('');
+
+  const main = document.getElementById('adminMain');
+  const canEditMenus = STATE.adminRole === 'SUPER_ADMIN';
+
+  if (STATE.adminTab === 'menus') {
+    main.innerHTML = `<div class="panel">
+      <h3>🧭 Dynamic Menu Manager (Header Anti-Wrap + Priority+ Overflow)</h3>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:14px">Tambahkan menu baru di bawah (maks. 24 char) lalu cek <b>Portal Publik</b>: item yang meluber otomatis masuk dropdown <b>Lainnya ▾</b> tanpa pernah wrap!</p>
+      ${canEditMenus ? `<div class="form-row">
+        <input id="newMenuLabel" class="inp" maxlength="24" placeholder="Label Menu (maks 24 char, mis: Media Kit)" />
+        <select id="newMenuSlug" class="inp">${STATE.pages.map(p=>`<option value="${p.slug}">/${p.slug} — ${p.title}</option>`).join('')}</select>
+        <button class="btn-primary" onclick="addMenu()">+ Tambah Menu ke Header</button>
+      </div>` : `<div style="background:#fef3c7;padding:10px;border-radius:10px;font-size:12px;margin-bottom:12px">Mode Read-Only untuk EDITOR_REDAKSI (hanya SUPER_ADMIN dapat mengubah struktur menu).</div>`}
+      <table class="tbl">
+        <thead><tr><th>Label</th><th>Target Page</th><th>Pin (Prioritas)</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody>${STATE.menus.map((m,i)=>`<tr>
+          <td><b>${m.label}</b></td><td>/${m.slug}</td>
+          <td><button class="btn-soft" ${canEditMenus?'':'disabled'} onclick="togglePin(${i})">${m.pinned?'📌 PINNED':'Auto'}</button></td>
+          <td><button class="btn-soft" ${canEditMenus?'':'disabled'} onclick="toggleMenuVis(${i})">${m.visible?'🟢 ON':'⚪ OFF'}</button></td>
+          <td>${canEditMenus?`<button class="btn-soft" onclick="moveMenu(${i},-1)">↑</button> <button class="btn-soft" onclick="moveMenu(${i},1)">↓</button>`:'—'}</td>
+        </tr>`).join('')}</tbody>
+      </table>
+    </div>`;
+  } else if (STATE.adminTab === 'pages') {
+    const home = STATE.pages[0];
+    main.innerHTML = `<div class="panel">
+      <h3>🧩 Buat Halaman Custom Baru (Multi-Page CMS)</h3>
+      <div class="form-row">
+        <input id="newPageTitle" class="inp" placeholder="Judul Halaman (mis: Media Kit 2027)" />
+        <input id="newPageSlug" class="inp" placeholder="Slug URL (mis: media-kit)" />
+        <button class="btn-lime" onclick="createCustomPage()">+ Buat &amp; Publish Halaman</button>
+      </div>
+      <div style="font-size:12px;color:var(--muted)">Halaman aktif saat ini: ${STATE.pages.map(p=>`<code>/${p.slug}</code>`).join(', ')}</div>
+    </div>
+    <div class="panel">
+      <h3>Susunan Structured Sections — Beranda (/)</h3>
+      <div class="form-row">
+        <input id="heroHeadingInp" class="inp" value="${home.sections[0].heading}" />
+        <button class="btn-primary" onclick="updateHeroHeading()">Update Judul Hero</button>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>Urutan</th><th>Tipe Blok</th><th>Visibilitas</th><th>Reorder</th></tr></thead>
+        <tbody>${home.sections.map((s,i)=>`<tr>
+          <td>#${i+1}</td><td><code>${s.type}</code></td>
+          <td><button class="btn-soft" onclick="toggleSecVis(${i})">${s.visible?'🟢 Tampil':'⚪ Sembunyi'}</button></td>
+          <td><button class="btn-soft" onclick="moveSec(${i},-1)">↑</button> <button class="btn-soft" onclick="moveSec(${i},1)">↓</button></td>
+        </tr>`).join('')}</tbody>
+      </table>
+    </div>`;
+  } else if (STATE.adminTab === 'theme') {
+    main.innerHTML = `<div class="panel">
+      <h3>🎨 Pengaturan Tema Global, CTA Header &amp; Running Ticker</h3>
+      <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+        <button class="btn-primary" style="background:#0b6fe0" onclick="setTheme('#0b6fe0','#2c8ff0','#7cc0ff','#d8f75a')">Preset 1: Biru Langit Majalah (Default)</button>
+        <button class="btn-primary" style="background:#4338ca" onclick="setTheme('#4338ca','#6366f1','#a5b4fc','#fde047')">Preset 2: Royal Indigo Gala</button>
+        <button class="btn-primary" style="background:#0f766e" onclick="setTheme('#0f766e','#14b8a6','#5eead4','#d8f75a')">Preset 3: Emerald Runway</button>
+      </div>
+      <div class="form-row">
+        <input id="inpCta" class="inp" value="${STATE.site.ctaLabel}" placeholder="Label CTA Header" />
+        <input id="inpTicker" class="inp" value="${STATE.site.ticker}" placeholder="Teks Running Ticker" />
+        <button class="btn-lime" onclick="saveSiteCopy()">Simpan ke Global Shell</button>
+      </div>
+    </div>`;
+  } else if (STATE.adminTab === 'articles') {
+    main.innerHTML = `<div class="panel">
+      <h3>📰 Tambah Artikel Berita Baru (Langsung Tampil di /berita)</h3>
+      <div class="form-row">
+        <input id="artTitle" class="inp" placeholder="Judul Berita Mode / Artis / Event" />
+        <input id="artCat" class="inp" value="Fashion" placeholder="Rubrik" />
+        <button class="btn-lime" onclick="addArticle()">+ Publish Artikel</button>
+      </div>
+      <table class="tbl"><thead><tr><th>Judul</th><th>Rubrik</th><th>Tanggal</th></tr></thead>
+      <tbody>${STATE.articles.map(a=>`<tr><td><b>${a.title}</b></td><td>${a.cat}</td><td>${a.date}</td></tr>`).join('')}</tbody></table>
+    </div>`;
+  } else if (STATE.adminTab === 'voting') {
+    const gross = STATE.voteOrders.reduce((s,o)=>s+o.total, 0);
+    main.innerHTML = `<div class="panel">
+      <h3>💳 Rekonsiliasi Paid Voting (EVENT_FINANCE)</h3>
+      <p style="font-size:13px;margin-bottom:12px">Total Settlement PG Masuk: <b>Rp ${gross.toLocaleString('id-ID')}</b> (${STATE.voteOrders.length} transaksi sah)</p>
+      <table class="tbl"><thead><tr><th>Order Code</th><th>Finalis</th><th>Pendukung</th><th>Vote</th><th>Total</th><th>Metode</th><th>Status</th></tr></thead>
+      <tbody>${STATE.voteOrders.map(o=>`<tr><td><code>${o.code}</code></td><td>${o.contestant}</td><td>${o.voter}</td><td><b>${o.qty}</b></td><td>Rp ${o.total.toLocaleString('id-ID')}</td><td>${o.method}</td><td><span class="badge">${o.status}</span></td></tr>`).join('')}</tbody></table>
+    </div>`;
+  } else if (STATE.adminTab === 'audit') {
+    main.innerHTML = `<div class="panel">
+      <h3>📜 Immutable Audit Log (log_audit_trails — Append-Only)</h3>
+      <table class="tbl"><thead><tr><th>Waktu</th><th>Role</th><th>Aksi</th><th>Detail</th></tr></thead>
+      <tbody>${STATE.auditLogs.map(l=>`<tr><td>${l.time}</td><td><code>${l.role}</code></td><td><b>${l.action}</b></td><td>${l.detail}</td></tr>`).join('')}</tbody></table>
+    </div>`;
+  }
+}
+
+/* ===== ADMIN MUTATION HANDLERS ===== */
+function addMenu() {
+  const label = document.getElementById('newMenuLabel').value.trim();
+  const slug = document.getElementById('newMenuSlug').value;
+  if (!label) return showToast('Isi label menu terlebih dahulu');
+  STATE.menus.push({ id: 'm' + Date.now(), label, slug, pinned: false, visible: true });
+  addAudit('ADD_MENU', `Tambah menu "${label}" → /${slug}`);
+  renderAdmin(); showToast(`Menu "${label}" ditambahkan ke Header`);
+}
+function togglePin(i) { STATE.menus[i].pinned = !STATE.menus[i].pinned; addAudit('TOGGLE_PIN', STATE.menus[i].label); renderAdmin(); }
+function toggleMenuVis(i) { STATE.menus[i].visible = !STATE.menus[i].visible; addAudit('TOGGLE_MENU', STATE.menus[i].label); renderAdmin(); }
+function moveMenu(i, d) {
+  const j = i + d; if (j < 0 || j >= STATE.menus.length) return;
+  [STATE.menus[i], STATE.menus[j]] = [STATE.menus[j], STATE.menus[i]];
+  addAudit('REORDER_MENU', `Geser ${STATE.menus[j].label}`);
+  renderAdmin();
+}
+function createCustomPage() {
+  const title = document.getElementById('newPageTitle').value.trim();
+  const slug = document.getElementById('newPageSlug').value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'');
+  if (!title || !slug) return showToast('Isi judul & slug halaman');
+  STATE.pages.push({ slug, title, status: 'PUBLISHED', sections: [{ id: 's'+Date.now(), type: 'RICH_TEXT_EDITORIAL', visible: true, heading: title, body: `Halaman "${title}" dibuat langsung dari /admin dan langsung dapat diakses pada route /${slug}.` }] });
+  STATE.menus.push({ id: 'm'+Date.now(), label: title.slice(0,20), slug, pinned: false, visible: true });
+  addAudit('CREATE_PAGE', `Halaman baru /${slug} (${title}) + tautan menu`);
+  renderAdmin(); showToast(`Halaman /${slug} dipublikasikan & masuk menu!`);
+}
+function updateHeroHeading() {
+  STATE.pages[0].sections[0].heading = document.getElementById('heroHeadingInp').value;
+  addAudit('UPDATE_HERO', STATE.pages[0].sections[0].heading);
+  showToast('Judul Hero Beranda diperbarui!');
+}
+function toggleSecVis(i) { STATE.pages[0].sections[i].visible = !STATE.pages[0].sections[i].visible; renderAdmin(); }
+function moveSec(i, d) {
+  const secs = STATE.pages[0].sections; const j = i + d;
+  if (j < 0 || j >= secs.length) return;
+  [secs[i], secs[j]] = [secs[j], secs[i]];
+  addAudit('REORDER_SECTION', `Geser blok ${secs[j].type}`);
+  renderAdmin();
+}
+function setTheme(sky1, sky2, sky3, lime) {
+  STATE.site.theme = { sky1, sky2, sky3, lime };
+  addAudit('UPDATE_THEME', `sky1=${sky1}, lime=${lime}`);
+  showToast('Tema global diperbarui! Cek Portal Publik.');
+}
+function saveSiteCopy() {
+  STATE.site.ctaLabel = document.getElementById('inpCta').value;
+  STATE.site.ticker = document.getElementById('inpTicker').value;
+  addAudit('UPDATE_GLOBAL_COPY', `CTA="${STATE.site.ctaLabel}"`);
+  showToast('CTA & Running Ticker diperbarui!');
+}
+function addArticle() {
+  const title = document.getElementById('artTitle').value.trim();
+  const cat = document.getElementById('artCat').value.trim() || 'Fashion';
+  if (!title) return showToast('Isi judul artikel');
+  STATE.articles.unshift({ title, cat, date: '29 Nov 2026', img: 'cover-sep-2026.jpg', excerpt: 'Artikel baru diterbitkan langsung dari Editorial CMS /admin.' });
+  addAudit('PUBLISH_ARTICLE', title);
+  renderAdmin(); showToast('Artikel baru langsung tayang di /berita!');
+}
+
+/* ===== INIT & LIVE RESIZE OBSERVER FOR ANTI-WRAP NAVBAR ===== */
+window.addEventListener('resize', () => { if (STATE.mode === 'public') renderPublicNavbar(); });
+renderPublic();
+</script>
+</body>
+</html>
