@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Badge, Box, Card, Skeleton, Stack, Text, Title } from '@mantine/core';
-import { useParams } from 'react-router-dom';
+import { Badge, Box, Card, Group, Skeleton, Stack, Text, Title } from '@mantine/core';
+import { useParams, useSearchParams } from 'react-router-dom';
 import { HeroMagazineSection } from '../components/editorial/HeroMagazineSection';
 import { TickerAndStatsSection } from '../components/editorial/TickerAndStatsSection';
 import { CoverEditorialSection } from '../components/editorial/CoverEditorialSection';
@@ -12,11 +12,40 @@ import { LightboxModal } from '../components/editorial/LightboxModal';
 
 export function PublicDynamicPage({ portalData, loading, onRefreshLeaderboard }) {
   const { slug } = useParams();
+  const [searchParams] = useSearchParams();
+  const previewToken = searchParams.get('preview_token');
+  const [previewState, setPreviewState] = useState({ page: null, isPreview: false, loading: false });
   const [lightboxItem, setLightboxItem] = useState(null);
 
   const pages = portalData?.pages || [];
   const activeSlug = slug || 'home';
-  const page = pages.find((p) => p.slug === activeSlug) || pages[0];
+
+  useEffect(() => {
+    if (!previewToken || !slug) {
+      setPreviewState({ page: null, isPreview: false, loading: false });
+      return undefined;
+    }
+    let active = true;
+    setPreviewState((prev) => ({ ...prev, loading: true }));
+    fetch(`/api/public/pages/${slug}?preview_token=${encodeURIComponent(previewToken)}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (!active) return;
+        setPreviewState({
+          page: json?.data || null,
+          isPreview: Boolean(json?.is_preview),
+          loading: false,
+        });
+      })
+      .catch(() => {
+        if (active) setPreviewState({ page: null, isPreview: false, loading: false });
+      });
+    return () => {
+      active = false;
+    };
+  }, [slug, previewToken]);
+
+  const page = previewState.page || pages.find((p) => p.slug === activeSlug) || (!slug ? pages[0] : null);
 
   useEffect(() => {
     if (page?.seo_title) {
@@ -26,7 +55,7 @@ export function PublicDynamicPage({ portalData, loading, onRefreshLeaderboard })
     }
   }, [page]);
 
-  if (loading && !page) {
+  if ((loading || previewState.loading) && !page) {
     return (
       <div className="ed-wrap" style={{ padding: '24px 24px 64px' }}>
         <Stack gap={20}>
@@ -42,8 +71,8 @@ export function PublicDynamicPage({ portalData, loading, onRefreshLeaderboard })
     return (
       <div className="ed-wrap" style={{ padding: '72px 24px' }}>
         <Card p="xl" radius={22} bg="var(--soft)">
-          <Title order={2}>Halaman tidak ditemukan</Title>
-          <Text c="dimmed" mt="xs">Periksa kembali tautan atau kembali ke Beranda.</Text>
+          <Title order={2}>404 — Halaman Tidak Ditemukan</Title>
+          <Text c="dimmed" mt="xs">Halaman tidak tersedia atau masih berstatus DRAFT.</Text>
         </Card>
       </div>
     );
@@ -51,6 +80,27 @@ export function PublicDynamicPage({ portalData, loading, onRefreshLeaderboard })
 
   return (
     <Box>
+      {previewState.isPreview && (
+        <Box
+          mx={10}
+          mt={10}
+          px={20}
+          py={10}
+          style={{
+            background: 'var(--ink)',
+            color: 'var(--lime)',
+            borderRadius: 14,
+            border: '1.5px solid var(--lime)',
+          }}
+        >
+          <Group justify="space-between" wrap="wrap" gap={8}>
+            <Text className="mono-label" c="var(--lime)" style={{ fontSize: 11 }}>
+              MODE PRATINJAU DRAFT — Halaman "/{page.slug}" belum tayang ke publik
+            </Text>
+            <Badge color="yellow" size="xs">PREVIEW TOKEN AKTIF</Badge>
+          </Group>
+        </Box>
+      )}
       {(page.sections || [])
         .filter((s) => s.is_visible)
         .map((sec) => {

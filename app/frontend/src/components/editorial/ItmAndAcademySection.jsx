@@ -29,7 +29,7 @@ export function ItmAndAcademySection({
     headline: 'Kulit Cerah & Sehat Siap Tampil di Depan Kamera.',
     description:
       'Rangkaian perawatan kulit teruji klinis bersama dr. Suci Skin Care mendukung para finalis Cover Boy, Cover Girl, dan talenta muda tampil percaya diri sepanjang karantina dan pemotretan studio.',
-    image_url: '/assets/skincare-dr-suci.jpg',
+    image_url: '/content/assets/skincare-dr-suci.jpg',
     cta_label: 'Pasang Iklan & Sponsorship',
     cta_url: 'https://wa.me/6281288991986',
   };
@@ -117,13 +117,13 @@ export function ItmAndAcademySection({
               onClick={() =>
                 onPreviewImage?.({
                   title: 'Indonesia Top Model 2027 — Banner Resmi',
-                  image: '/assets/itm-banner-lebar.jpg',
+                  image: '/content/assets/itm-banner-lebar.jpg',
                   caption: 'Panggung bergengsi Yayasan Pembina Model Indonesia (YAPMI).',
                 })
               }
             >
               <img
-                src="/assets/itm-banner-lebar.jpg"
+                src="/content/assets/itm-banner-lebar.jpg"
                 alt="Banner Indonesia Top Model 2027"
                 style={{ width: '100%', display: 'block', maxHeight: 360, objectFit: 'cover' }}
               />
@@ -170,13 +170,13 @@ export function ItmAndAcademySection({
                 onClick={() =>
                   onPreviewImage?.({
                     title: itmTab === 'pp' ? 'Poster ITM Peragawan & Peragawati 2027' : 'Poster ITM Mom & Kids 2027',
-                    image: itmTab === 'pp' ? '/assets/itm-poster-pp-2027.jpg' : '/assets/itm-poster-mk-2027.jpg',
+                    image: itmTab === 'pp' ? '/content/assets/itm-poster-pp-2027.jpg' : '/content/assets/itm-poster-mk-2027.jpg',
                     caption: 'Materi publikasi resmi pendaftaran ITM 2027.',
                   })
                 }
               >
                 <img
-                  src={itmTab === 'pp' ? '/assets/itm-poster-pp-2027.jpg' : '/assets/itm-poster-mk-2027.jpg'}
+                  src={itmTab === 'pp' ? '/content/assets/itm-poster-pp-2027.jpg' : '/content/assets/itm-poster-mk-2027.jpg'}
                   alt="Poster ITM 2027"
                   style={{ width: '100%', height: '100%', minHeight: 380, objectFit: 'cover', display: 'block' }}
                 />

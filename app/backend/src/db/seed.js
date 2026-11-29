@@ -63,7 +63,7 @@ export async function runSeed() {
       JSON.stringify({
         enabled: true,
         autoplay: true,
-        audio_url: '/assets/lagu-itm-yapmi.mp3',
+        audio_url: '/content/assets/lagu-itm-yapmi.mp3',
         title: 'Lagu Resmi ITM YAPMI',
         ring_label: 'MODEL · INDONESIA · YAPMI · ',
         volume: 0.45,
@@ -175,12 +175,12 @@ export async function runSeed() {
   }
 
   const articles = [
-    ['art_1', 'cat_fashion', 'Guratan Batu Bara Kalimantan Timur Menjelma Motif Batik Koleksi Ratie', 'koleksi-ratie-batu-bara', 'Desainer muda mengangkat tekstur mineral nusantara ke atas kain tenun dan sutra modern dalam peragaan panggung Jakarta.', 'Tekstur alami batu bara Kalimantan Timur diterjemahkan secara artistik menjadi garis geometris dan gradasi arang-emas pada koleksi terbaru Ratie. Melalui teknik batik tulis kontemporer, siluet tegas dipadukan dengan drape ringan yang ramah untuk generasi muda.\n\nKoleksi ini mendapat sambutan hangat dari para juri dan pengamat mode nasional saat tampil di panggung spesial Majalah MODEL Indonesia.', '/assets/fashion-ratie-batubara.jpg', 'Redaksi Mode MODEL', '4 mnt baca', JSON.stringify({ fotografer: 'Studio YAPMI', stylist: 'Nadia Larasati', lokasi: 'Jakarta Fashion Hall' }), 1, '2026-11-25 10:00:00'],
-    ['art_2', 'cat_event', 'Kemeriahan Grand Final Pemilihan Cover Boy, Girl & Kids 2026 di Jakarta', 'grand-final-2026-panggung', 'Ratusan finalis dari 34 provinsi tampil memukau membawakan busana etnik modern di hadapan dewan juri nasional.', 'Malam puncak Grand Final 2026 menjadi bukti nyata regenerasi talenta modeling Indonesia. Setiap finalis dinilai bukan hanya dari catwalk dan fotogenik, melainkan juga public speaking, etika panggung, serta wawasan budaya nusantara.\n\nPara pemenang resmi akan menghiasi sampul Majalah MODEL Indonesia edisi mendatang sekaligus menjadi duta generasi muda kreatif.', '/assets/grand-final-2026-panggung.jpg', 'Tim Liputan YAPMI', '5 mnt baca', JSON.stringify({ fotografer: 'Tim Dokumentasi YAPMI', stylist: 'Dewan Juri Mode', lokasi: 'Ballroom Jakarta' }), 0, '2026-11-22 14:30:00'],
-    ['art_3', 'cat_artis', 'Agnez Mo Cetak Sejarah di Madame Tussauds Hollywood, Alumni Inspiratif Generasi Muda', 'agnez-mo-madame-tussauds', 'Perjalanan konsistensi sejak usia belia hingga panggung internasional menjadi pelajaran berharga bagi talenta muda Indonesia.', 'Dedikasi tanpa henti membawa nama Indonesia berkibar di kancah hiburan dunia. Di Majalah MODEL Indonesia, kisah perjalanan para alumni panggung remaja terus menjadi pemantik semangat bagi peserta audisi baru setiap tahunnya.', '/assets/artis-agnez.jpg', 'Redaksi Hiburan', '3 mnt baca', JSON.stringify({ fotografer: 'Arsip Redaksi', stylist: 'Editorial Desk', lokasi: 'Los Angeles / Jakarta' }), 0, '2026-11-20 09:15:00'],
-    ['art_4', 'cat_fashion', 'Tren Layering & Warna Acid Lime: Panduan Gaya Editorial Remaja 2027', 'tren-remaja-urban-2027', 'Perpaduan warna biru elektrik, netral monokrom, dan sentuhan lime menjadi signature baru street style kampus & pemotretan.', 'Musim baru menghadirkan pendekatan berani pada proporsi jaket ringan, celana tailored santai, serta aksen warna cerah yang langsung mencuri perhatian kamera. Kunci utamanya adalah kenyamanan bergerak dan kepercayaan diri.', '/assets/fashion-tren-remaja.jpg', 'Redaksi Mode MODEL', '4 mnt baca', JSON.stringify({ fotografer: 'YAPMI Studio', stylist: 'Raka & Tim', lokasi: 'Studio Rawamangun' }), 0, '2026-11-18 11:00:00'],
-    ['art_5', 'cat_artis', 'Maudy Ayunda: Menyeimbangkan Dunia Seni, Literasi, dan Kepemimpinan Muda', 'maudy-ayunda-karya-pendidikan', 'Sosok multitalenta yang membuktikan bahwa kecerdasan intelektual dan ekspresi kreatif dapat berjalan beriringan.', 'Dalam wawancara eksklusif, pentingnya disiplin belajar dan manajemen waktu menjadi pesan utama bagi para finalis Cover Girl dan pelajar Indonesia yang ingin berkarier di industri kreatif.', '/assets/aktor-maudy.jpg', 'Redaksi Profil', '4 mnt baca', JSON.stringify({ fotografer: 'Arsip Editorial', stylist: 'Tim Profil', lokasi: 'Jakarta' }), 0, '2026-11-15 16:00:00'],
-    ['art_6', 'cat_wisata', 'Eksotisme Istano Basa Pagaruyung sebagai Latar Pemotretan Editorial Wastra', 'wisata-istano-basa-pagaruyung', 'Arsitektur ikonik Minangkabau menghadirkan kontras magis untuk pemotretan busana tenun songket generasi baru.', 'Memadukan pariwisata budaya dengan editorial mode membuka ruang promosi baru bagi daerah. Motif ukiran kayu dan warna hangat Istano Basa memberi dimensi sinematik pada setiap frame.', '/assets/wisata-pagaruyung.jpg', 'Redaksi Travel & Budaya', '3 mnt baca', JSON.stringify({ fotografer: 'Kontributor Sumbar', stylist: 'Tim Wastra', lokasi: 'Tanah Datar, Sumatera Barat' }), 0, '2026-11-12 08:45:00'],
+    ['art_1', 'cat_fashion', 'Guratan Batu Bara Kalimantan Timur Menjelma Motif Batik Koleksi Ratie', 'koleksi-ratie-batu-bara', 'Desainer muda mengangkat tekstur mineral nusantara ke atas kain tenun dan sutra modern dalam peragaan panggung Jakarta.', 'Tekstur alami batu bara Kalimantan Timur diterjemahkan secara artistik menjadi garis geometris dan gradasi arang-emas pada koleksi terbaru Ratie. Melalui teknik batik tulis kontemporer, siluet tegas dipadukan dengan drape ringan yang ramah untuk generasi muda.\n\nKoleksi ini mendapat sambutan hangat dari para juri dan pengamat mode nasional saat tampil di panggung spesial Majalah MODEL Indonesia.', '/content/assets/fashion-ratie-batubara.jpg', 'Redaksi Mode MODEL', '4 mnt baca', JSON.stringify({ fotografer: 'Studio YAPMI', stylist: 'Nadia Larasati', lokasi: 'Jakarta Fashion Hall' }), 1, '2026-11-25 10:00:00'],
+    ['art_2', 'cat_event', 'Kemeriahan Grand Final Pemilihan Cover Boy, Girl & Kids 2026 di Jakarta', 'grand-final-2026-panggung', 'Ratusan finalis dari 34 provinsi tampil memukau membawakan busana etnik modern di hadapan dewan juri nasional.', 'Malam puncak Grand Final 2026 menjadi bukti nyata regenerasi talenta modeling Indonesia. Setiap finalis dinilai bukan hanya dari catwalk dan fotogenik, melainkan juga public speaking, etika panggung, serta wawasan budaya nusantara.\n\nPara pemenang resmi akan menghiasi sampul Majalah MODEL Indonesia edisi mendatang sekaligus menjadi duta generasi muda kreatif.', '/content/assets/grand-final-2026-panggung.jpg', 'Tim Liputan YAPMI', '5 mnt baca', JSON.stringify({ fotografer: 'Tim Dokumentasi YAPMI', stylist: 'Dewan Juri Mode', lokasi: 'Ballroom Jakarta' }), 0, '2026-11-22 14:30:00'],
+    ['art_3', 'cat_artis', 'Agnez Mo Cetak Sejarah di Madame Tussauds Hollywood, Alumni Inspiratif Generasi Muda', 'agnez-mo-madame-tussauds', 'Perjalanan konsistensi sejak usia belia hingga panggung internasional menjadi pelajaran berharga bagi talenta muda Indonesia.', 'Dedikasi tanpa henti membawa nama Indonesia berkibar di kancah hiburan dunia. Di Majalah MODEL Indonesia, kisah perjalanan para alumni panggung remaja terus menjadi pemantik semangat bagi peserta audisi baru setiap tahunnya.', '/content/assets/artis-agnez.jpg', 'Redaksi Hiburan', '3 mnt baca', JSON.stringify({ fotografer: 'Arsip Redaksi', stylist: 'Editorial Desk', lokasi: 'Los Angeles / Jakarta' }), 0, '2026-11-20 09:15:00'],
+    ['art_4', 'cat_fashion', 'Tren Layering & Warna Acid Lime: Panduan Gaya Editorial Remaja 2027', 'tren-remaja-urban-2027', 'Perpaduan warna biru elektrik, netral monokrom, dan sentuhan lime menjadi signature baru street style kampus & pemotretan.', 'Musim baru menghadirkan pendekatan berani pada proporsi jaket ringan, celana tailored santai, serta aksen warna cerah yang langsung mencuri perhatian kamera. Kunci utamanya adalah kenyamanan bergerak dan kepercayaan diri.', '/content/assets/fashion-tren-remaja.jpg', 'Redaksi Mode MODEL', '4 mnt baca', JSON.stringify({ fotografer: 'YAPMI Studio', stylist: 'Raka & Tim', lokasi: 'Studio Rawamangun' }), 0, '2026-11-18 11:00:00'],
+    ['art_5', 'cat_artis', 'Maudy Ayunda: Menyeimbangkan Dunia Seni, Literasi, dan Kepemimpinan Muda', 'maudy-ayunda-karya-pendidikan', 'Sosok multitalenta yang membuktikan bahwa kecerdasan intelektual dan ekspresi kreatif dapat berjalan beriringan.', 'Dalam wawancara eksklusif, pentingnya disiplin belajar dan manajemen waktu menjadi pesan utama bagi para finalis Cover Girl dan pelajar Indonesia yang ingin berkarier di industri kreatif.', '/content/assets/aktor-maudy.jpg', 'Redaksi Profil', '4 mnt baca', JSON.stringify({ fotografer: 'Arsip Editorial', stylist: 'Tim Profil', lokasi: 'Jakarta' }), 0, '2026-11-15 16:00:00'],
+    ['art_6', 'cat_wisata', 'Eksotisme Istano Basa Pagaruyung sebagai Latar Pemotretan Editorial Wastra', 'wisata-istano-basa-pagaruyung', 'Arsitektur ikonik Minangkabau menghadirkan kontras magis untuk pemotretan busana tenun songket generasi baru.', 'Memadukan pariwisata budaya dengan editorial mode membuka ruang promosi baru bagi daerah. Motif ukiran kayu dan warna hangat Istano Basa memberi dimensi sinematik pada setiap frame.', '/content/assets/wisata-pagaruyung.jpg', 'Redaksi Travel & Budaya', '3 mnt baca', JSON.stringify({ fotografer: 'Kontributor Sumbar', stylist: 'Tim Wastra', lokasi: 'Tanah Datar, Sumatera Barat' }), 0, '2026-11-12 08:45:00'],
   ];
   for (const a of articles) {
     await pool.query(
@@ -208,12 +208,12 @@ export async function runSeed() {
   );
 
   const contestants = [
-    ['CB-01', 'camp_2027', 'COVER_BOY', 'Raka Pratama', 'DKI Jakarta', '18 Thn', '/assets/vote-boy-1.jpg', 1420],
-    ['CB-02', 'camp_2027', 'COVER_BOY', 'Dimas Mahendra', 'Bandung, Jawa Barat', '19 Thn', '/assets/vote-boy-2.jpg', 1185],
-    ['CG-01', 'camp_2027', 'COVER_GIRL', 'Aurelia Kinanti', 'Surabaya, Jawa Timur', '17 Thn', '/assets/vote-girl-1.jpg', 1510],
-    ['CG-02', 'camp_2027', 'COVER_GIRL', 'Nadine Azzahra', 'Medan, Sumatera Utara', '18 Thn', '/assets/vote-girl-2.jpg', 1340],
-    ['CK-01', 'camp_2027', 'COVER_KIDS', 'Andreena Mikhayla', 'Jakarta Selatan', '9 Thn', '/assets/vote-kids-1.jpg', 980],
-    ['CK-02', 'camp_2027', 'COVER_KIDS', 'Keysha Almahira', 'Yogyakarta', '10 Thn', '/assets/sorotan-juara-cover-girl.jpg', 865],
+    ['CB-01', 'camp_2027', 'COVER_BOY', 'Raka Pratama', 'DKI Jakarta', '18 Thn', '/content/assets/vote-boy-1.jpg', 1420],
+    ['CB-02', 'camp_2027', 'COVER_BOY', 'Dimas Mahendra', 'Bandung, Jawa Barat', '19 Thn', '/content/assets/vote-boy-2.jpg', 1185],
+    ['CG-01', 'camp_2027', 'COVER_GIRL', 'Aurelia Kinanti', 'Surabaya, Jawa Timur', '17 Thn', '/content/assets/vote-girl-1.jpg', 1510],
+    ['CG-02', 'camp_2027', 'COVER_GIRL', 'Nadine Azzahra', 'Medan, Sumatera Utara', '18 Thn', '/content/assets/vote-girl-2.jpg', 1340],
+    ['CK-01', 'camp_2027', 'COVER_KIDS', 'Andreena Mikhayla', 'Jakarta Selatan', '9 Thn', '/content/assets/vote-kids-1.jpg', 980],
+    ['CK-02', 'camp_2027', 'COVER_KIDS', 'Keysha Almahira', 'Yogyakarta', '10 Thn', '/content/assets/sorotan-juara-cover-girl.jpg', 865],
   ];
   for (const ct of contestants) {
     await pool.query(
@@ -255,9 +255,9 @@ export async function runSeed() {
   }
 
   const videos = [
-    ['vid_1', 'GRAND FINAL', '#0B6FE0', 'Highlight Malam Puncak Grand Final Cover & ITM 2026', 'Cuplikan panggung busana etnik modern dan penobatan juara nasional.', '/assets/grand-final-2026-panggung.jpg', 'https://www.youtube.com/@MStyleTV', '04:18', 1],
-    ['vid_2', 'GOLDEN TICKET', '#B8901F', 'Momen Penyerahan Golden Ticket Indonesia Top Model 2027', 'Antusiasme peserta daerah meraih tiket langsung menuju Jakarta.', '/assets/poster-golden-ticket.jpg', 'https://www.youtube.com/@MStyleTV', '02:54', 2],
-    ['vid_3', 'YAPMI ACADEMY', '#1FC99A', 'Behind The Scenes: Latihan Catwalk & Kamera YAPMI Academy', 'Suasana kelas Basic & Advance bersama mentor senior YAPMI.', '/assets/ytm-studio-biru.jpg', 'https://www.youtube.com/@MStyleTV', '03:32', 3],
+    ['vid_1', 'GRAND FINAL', '#0B6FE0', 'Highlight Malam Puncak Grand Final Cover & ITM 2026', 'Cuplikan panggung busana etnik modern dan penobatan juara nasional.', '/content/assets/grand-final-2026-panggung.jpg', 'https://www.youtube.com/@MStyleTV', '04:18', 1],
+    ['vid_2', 'GOLDEN TICKET', '#B8901F', 'Momen Penyerahan Golden Ticket Indonesia Top Model 2027', 'Antusiasme peserta daerah meraih tiket langsung menuju Jakarta.', '/content/assets/poster-golden-ticket.jpg', 'https://www.youtube.com/@MStyleTV', '02:54', 2],
+    ['vid_3', 'YAPMI ACADEMY', '#1FC99A', 'Behind The Scenes: Latihan Catwalk & Kamera YAPMI Academy', 'Suasana kelas Basic & Advance bersama mentor senior YAPMI.', '/content/assets/ytm-studio-biru.jpg', 'https://www.youtube.com/@MStyleTV', '03:32', 3],
   ];
   for (const v of videos) {
     await pool.query(
@@ -274,7 +274,7 @@ export async function runSeed() {
       '#1FC99A',
       'Fondasi Catwalk, Postur & Percaya Diri',
       'Sabtu & Minggu · 8 Pertemuan Intensif',
-      '/assets/poster-academy-basic.jpg',
+      '/content/assets/poster-academy-basic.jpg',
       JSON.stringify([
         'Teknik dasar berjalan di runway & koreografi pose',
         'Pembentukan postur tubuh, ekspresi wajah & fotogenik',
@@ -289,7 +289,7 @@ export async function runSeed() {
       '#D90012',
       'Persiapan Profesional, Editorial & Kontes Nasional',
       'Akhir Pekan · 12 Pertemuan + Portfolio Shoot',
-      '/assets/poster-academy-advance.jpg',
+      '/content/assets/poster-academy-advance.jpg',
       JSON.stringify([
         'Runway tingkat lanjut, high-fashion editorial & kamera',
         'Simulasi penjurian Indonesia Top Model & Cover Contest',
@@ -316,11 +316,19 @@ export async function runSeed() {
       'dr. Suci Skin Care',
       'Kulit Cerah & Sehat Siap Tampil di Depan Kamera.',
       'Rangkaian perawatan kulit teruji klinis bersama dr. Suci Skin Care mendukung para finalis Cover Boy, Cover Girl, dan talenta muda tampil percaya diri sepanjang karantina dan pemotretan studio.',
-      '/assets/skincare-dr-suci.jpg',
+      '/content/assets/skincare-dr-suci.jpg',
       'Pasang Iklan & Sponsorship',
       'https://wa.me/6281288991986?text=Halo%20Redaksi%20MODEL,%20saya%20tertarik%20Sponsorship%20%26%20Iklan',
     ]
   );
+
+  /* Normalize existing non-logo/non-cover content URLs to /content/assets/ */
+  await pool.query(`UPDATE trx_articles SET cover_image_url = REPLACE(cover_image_url, '/assets/', '/content/assets/') WHERE cover_image_url LIKE '/assets/%' AND cover_image_url NOT LIKE '/assets/cover-%'`);
+  await pool.query(`UPDATE mst_contestants SET photo_url = REPLACE(photo_url, '/assets/', '/content/assets/') WHERE photo_url LIKE '/assets/%'`);
+  await pool.query(`UPDATE mst_videos SET thumbnail_url = REPLACE(thumbnail_url, '/assets/', '/content/assets/') WHERE thumbnail_url LIKE '/assets/%'`);
+  await pool.query(`UPDATE mst_academy_classes SET poster_url = REPLACE(poster_url, '/assets/', '/content/assets/') WHERE poster_url LIKE '/assets/%'`);
+  await pool.query(`UPDATE mst_partners SET image_url = REPLACE(image_url, '/assets/', '/content/assets/') WHERE image_url LIKE '/assets/%'`);
+  await pool.query(`UPDATE mst_site_settings SET music_json = JSON_SET(music_json, '$.audio_url', '/content/assets/lagu-itm-yapmi.mp3') WHERE id = 1 AND JSON_UNQUOTE(JSON_EXTRACT(music_json, '$.audio_url')) = '/assets/lagu-itm-yapmi.mp3'`);
 
   await pool.query(
     `INSERT IGNORE INTO log_audit_trails (id, actor_user_id, action_name, target_entity, target_id, payload_json)

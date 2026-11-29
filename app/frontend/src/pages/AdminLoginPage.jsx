@@ -91,7 +91,7 @@ export function AdminLoginPage({ onLogin }) {
           Login Backoffice /admin
         </Text>
         <Text size="sm" c="dimmed" mt={6} mb={20}>
-          Autentikasi JWT terverifikasi ke database MySQL (`mst_users`) dengan kontrol akses 3 peran RBAC.
+          Masuk menggunakan akun redaksi resmi dengan kontrol akses 3 peran RBAC.
         </Text>
 
         <form onSubmit={handleSubmit}>

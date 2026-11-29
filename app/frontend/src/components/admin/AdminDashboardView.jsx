@@ -35,7 +35,7 @@ export function AdminDashboardView() {
     <Stack gap="lg">
       <Box>
         <Text className="mono-label" c="dimmed" style={{ fontSize: 10 }}>
-          RINGKASAN OPERASIONAL · LIVE MYSQL
+          RINGKASAN OPERASIONAL · LIVE DATA
         </Text>
         <Title order={2} mt={4} style={{ letterSpacing: '-0.03em' }}>
           Dashboard Editorial &amp; Voting

@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import crypto from 'crypto';
+import jwt from 'jsonwebtoken';
 import { getDbPool } from '../db/pool.js';
 
 const router = Router();
@@ -94,7 +95,7 @@ router.get('/public/bootstrap', async (_req, res) => {
       music_json: parseJsonField(rawSettings.music_json, {
         enabled: true,
         autoplay: true,
-        audio_url: '/assets/lagu-itm-yapmi.mp3',
+        audio_url: '/content/assets/lagu-itm-yapmi.mp3',
         title: 'Lagu Resmi ITM YAPMI',
         ring_label: 'MODEL · INDONESIA · YAPMI · ',
         volume: 0.45,
@@ -216,6 +217,63 @@ router.get('/public/navigation', async (_req, res) => {
         is_pinned: Boolean(m.is_pinned),
         is_visible: Boolean(m.is_visible),
       })),
+    });
+  } catch (err) {
+    res.status(500).json({ error: 'DB_ERROR', message: err.message });
+  }
+});
+
+router.get('/public/pages/:slug', async (req, res) => {
+  try {
+    const pool = getDbPool();
+    const previewToken = req.query.preview_token ? String(req.query.preview_token) : null;
+    let previewAllowedPageId = null;
+
+    if (previewToken && process.env.JWT_SECRET) {
+      try {
+        const decoded = jwt.verify(previewToken, process.env.JWT_SECRET);
+        if (decoded?.type === 'PAGE_PREVIEW' && decoded?.pageId) {
+          previewAllowedPageId = decoded.pageId;
+        }
+      } catch {
+        // invalid/expired preview token
+      }
+    }
+
+    const [rows] = await pool.query(
+      `SELECT id, title, slug, seo_title, seo_description, is_homepage, status
+       FROM mst_pages
+       WHERE slug = ?
+       LIMIT 1`,
+      [req.params.slug]
+    );
+    const page = rows[0];
+    if (!page) return res.status(404).json({ error: 'PAGE_NOT_FOUND' });
+
+    const isPreview = page.status !== 'PUBLISHED' && previewAllowedPageId === page.id;
+    if (page.status !== 'PUBLISHED' && !isPreview) {
+      return res.status(404).json({ error: 'PAGE_NOT_PUBLISHED' });
+    }
+
+    const [sections] = await pool.query(
+      `SELECT id, page_id, section_type, sort_order, is_visible, config_json
+       FROM mst_page_sections
+       WHERE page_id = ? AND is_visible = 1
+       ORDER BY sort_order ASC`,
+      [page.id]
+    );
+
+    res.json({
+      is_preview: isPreview,
+      data: {
+        ...page,
+        is_homepage: Boolean(page.is_homepage),
+        sections: sections.map((s) => ({
+          ...s,
+          is_visible: Boolean(s.is_visible),
+          config_json: parseJsonField(s.config_json, {}),
+        })),
+      },
     });
   } catch (err) {
     res.status(500).json({ error: 'DB_ERROR', message: err.message });

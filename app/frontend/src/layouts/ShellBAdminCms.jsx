@@ -1,6 +1,8 @@
 import { AppShell, Badge, Box, Button, Group, NavLink, Stack, Text } from '@mantine/core';
 import {
   IconArrowUpRight,
+  IconBook2,
+  IconCalendarEvent,
   IconChartBar,
   IconCreditCard,
   IconLayoutGrid,
@@ -9,6 +11,7 @@ import {
   IconMenu2,
   IconNews,
   IconPalette,
+  IconSpeakerphone,
 } from '@tabler/icons-react';
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { ADMIN_NAV_ITEMS } from '../auth/rbac';
@@ -18,8 +21,11 @@ const NAV_ICONS = {
   '/admin/appearance': IconPalette,
   '/admin/menus': IconMenu2,
   '/admin/pages': IconLayoutGrid,
+  '/admin/covers': IconBook2,
   '/admin/articles': IconNews,
+  '/admin/programs': IconCalendarEvent,
   '/admin/voting/orders': IconCreditCard,
+  '/admin/sponsorship': IconSpeakerphone,
   '/admin/audit-logs': IconListDetails,
 };
 
@@ -136,10 +142,10 @@ export function ShellBAdminCms({ adminSession, onLogout }) {
           }}
         >
           <Text className="mono-label" c="var(--lime)" style={{ fontSize: 9.5 }}>
-            MYSQL LIVE SYNC
+            LIVE SYNC AKTIF
           </Text>
           <Text size="xs" c="rgba(255,255,255,0.7)" mt={4} lh={1.45}>
-            Perubahan di Studio CMS langsung tersimpan ke `yasmi_db` dan tercatat di Audit Log.
+            Perubahan di Studio CMS langsung tersimpan ke server dan tercatat di Audit Log.
           </Text>
         </Box>
       </AppShell.Navbar>

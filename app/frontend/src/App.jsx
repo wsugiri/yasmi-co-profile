@@ -20,7 +20,7 @@ const FALLBACK_SETTINGS = {
   music_json: {
     enabled: true,
     autoplay: true,
-    audio_url: '/assets/lagu-itm-yapmi.mp3',
+    audio_url: '/content/assets/lagu-itm-yapmi.mp3',
     title: 'Lagu Resmi ITM YAPMI',
     ring_label: 'MODEL · INDONESIA · YAPMI · ',
     volume: 0.45,

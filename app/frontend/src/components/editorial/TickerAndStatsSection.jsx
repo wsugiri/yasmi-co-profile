@@ -72,7 +72,7 @@ export function TickerAndStatsSection({ tickers = [] }) {
               }}
             >
               <img
-                src="/assets/grand-final-2026-pemenang.jpg"
+                src="/content/assets/grand-final-2026-pemenang.jpg"
                 alt="Pemenang Grand Final YAPMI 2026"
                 style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
               />
@@ -127,9 +127,9 @@ export function TickerAndStatsSection({ tickers = [] }) {
             >
               <Group justify="space-between" align="flex-start">
                 <Avatar.Group spacing="sm">
-                  <Avatar src="/assets/artis-agnez.jpg" radius="xl" size={40} />
-                  <Avatar src="/assets/aktor-maudy.jpg" radius="xl" size={40} />
-                  <Avatar src="/assets/aktor-nicholas.jpg" radius="xl" size={40} />
+                  <Avatar src="/content/assets/artis-agnez.jpg" radius="xl" size={40} />
+                  <Avatar src="/content/assets/aktor-maudy.jpg" radius="xl" size={40} />
+                  <Avatar src="/content/assets/aktor-nicholas.jpg" radius="xl" size={40} />
                   <Avatar radius="xl" size={40} color="dark">+12K</Avatar>
                 </Avatar.Group>
                 <Box

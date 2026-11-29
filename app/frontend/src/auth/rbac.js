@@ -10,11 +10,14 @@ export const ROLES = {
 };
 
 export const ADMIN_NAV_ITEMS = [
-  { label: '📊 Dashboard Ringkasan', path: '/admin/dashboard', roles: [ROLES.SUPER_ADMIN, ROLES.EDITOR_REDAKSI, ROLES.EVENT_FINANCE] },
-  { label: '🧩 Halaman & Section Builder', path: '/admin/pages', roles: [ROLES.SUPER_ADMIN, ROLES.EDITOR_REDAKSI] },
-  { label: '🧭 Menu & Anti-Wrap Header', path: '/admin/menus', roles: [ROLES.SUPER_ADMIN, ROLES.EDITOR_REDAKSI] },
-  { label: '🎨 Tema, Ticker & Redaksi', path: '/admin/appearance', roles: [ROLES.SUPER_ADMIN, ROLES.EDITOR_REDAKSI] },
-  { label: '📰 Edisi Cover & Artikel', path: '/admin/articles', roles: [ROLES.SUPER_ADMIN, ROLES.EDITOR_REDAKSI] },
-  { label: '💳 Transaksi Vote & PG', path: '/admin/voting/orders', roles: [ROLES.SUPER_ADMIN, ROLES.EVENT_FINANCE] },
-  { label: '📜 Immutable Audit Log', path: '/admin/audit-logs', roles: [ROLES.SUPER_ADMIN, ROLES.EVENT_FINANCE] },
+  { label: 'Dashboard Ringkasan', path: '/admin/dashboard', roles: [ROLES.SUPER_ADMIN, ROLES.EDITOR_REDAKSI, ROLES.EVENT_FINANCE] },
+  { label: 'Tema, Musik & Ticker', path: '/admin/appearance', roles: [ROLES.SUPER_ADMIN, ROLES.EDITOR_REDAKSI] },
+  { label: 'Menu & Anti-Wrap Header', path: '/admin/menus', roles: [ROLES.SUPER_ADMIN, ROLES.EDITOR_REDAKSI] },
+  { label: 'Halaman & Section Builder', path: '/admin/pages', roles: [ROLES.SUPER_ADMIN, ROLES.EDITOR_REDAKSI] },
+  { label: 'Arsip Sampul Cover', path: '/admin/covers', roles: [ROLES.SUPER_ADMIN, ROLES.EDITOR_REDAKSI] },
+  { label: 'Portal Berita & Artikel', path: '/admin/articles', roles: [ROLES.SUPER_ADMIN, ROLES.EDITOR_REDAKSI] },
+  { label: 'Event, Video & Academy', path: '/admin/programs', roles: [ROLES.SUPER_ADMIN, ROLES.EDITOR_REDAKSI] },
+  { label: 'Paid Voting & Rekonsiliasi', path: '/admin/voting/orders', roles: [ROLES.SUPER_ADMIN, ROLES.EVENT_FINANCE] },
+  { label: 'Mitra & Newsletter', path: '/admin/sponsorship', roles: [ROLES.SUPER_ADMIN, ROLES.EDITOR_REDAKSI] },
+  { label: 'Immutable Audit Log', path: '/admin/audit-logs', roles: [ROLES.SUPER_ADMIN, ROLES.EVENT_FINANCE] },
 ];

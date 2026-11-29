@@ -92,7 +92,7 @@ export function AdminMenuManagerView({ adminRole, onReloadPublic }) {
       setMenus(res.data || []);
       await onReloadPublic?.();
       notifications.show({
-        title: 'Menu Disimpan ke MySQL',
+        title: 'Menu Disimpan',
         message: 'Struktur navbar publik & dropdown diperbarui.',
         color: 'teal',
       });
@@ -125,7 +125,7 @@ export function AdminMenuManagerView({ adminRole, onReloadPublic }) {
             style={{ background: 'var(--ink)', color: 'var(--lime)' }}
             onClick={handleSave}
           >
-            Simpan Menu ke MySQL
+            Simpan
           </Button>
         )}
       </Group>
@@ -222,11 +222,12 @@ export function AdminMenuManagerView({ adminRole, onReloadPublic }) {
                       size="sm"
                       checked={m.is_visible}
                       disabled={!isSuperAdmin}
-                      onChange={(e) =>
+                      onChange={(e) => {
+                        const checked = e.currentTarget.checked;
                         setMenus((prev) =>
-                          prev.map((x) => (x.id === m.id ? { ...x, is_visible: e.currentTarget.checked } : x))
-                        )
-                      }
+                          prev.map((x) => (x.id === m.id ? { ...x, is_visible: checked } : x))
+                        );
+                      }}
                     />
                   </Table.Td>
                   {isSuperAdmin && (

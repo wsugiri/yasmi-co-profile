@@ -6,6 +6,11 @@ import { AdminDashboardView } from '../components/admin/AdminDashboardView';
 import { AdminAppearanceView } from '../components/admin/AdminAppearanceView';
 import { AdminMenuManagerView } from '../components/admin/AdminMenuManagerView';
 import { AdminArticlesView } from '../components/admin/AdminArticlesView';
+import { AdminPagesView } from '../components/admin/AdminPagesView';
+import { AdminVotingView } from '../components/admin/AdminVotingView';
+import { AdminCoversView } from '../components/admin/AdminCoversView';
+import { AdminProgramsView } from '../components/admin/AdminProgramsView';
+import { AdminSponsorshipView } from '../components/admin/AdminSponsorshipView';
 
 function AdminVoteOrdersView() {
   const [orders, setOrders] = useState([]);
@@ -24,7 +29,7 @@ function AdminVoteOrdersView() {
     <Stack gap="lg">
       <Box>
         <Text className="mono-label" c="dimmed" style={{ fontSize: 10 }}>
-          MODUL 04 · PAID VOTING LEDGER (MYSQL)
+          MODUL 04 · PAID VOTING LEDGER
         </Text>
         <Title order={2} mt={4} style={{ letterSpacing: '-0.03em' }}>
           Transaksi Vote &amp; Rekonsiliasi PG
@@ -135,8 +140,20 @@ export function AdminCmsPage({ adminRole, portalData, onReloadPublic }) {
     return <AdminMenuManagerView adminRole={adminRole} onReloadPublic={onReloadPublic} />;
   }
 
+  if (path.includes('/admin/covers')) {
+    return <AdminCoversView onReloadPublic={onReloadPublic} />;
+  }
+
+  if (path.includes('/admin/programs')) {
+    return <AdminProgramsView onReloadPublic={onReloadPublic} />;
+  }
+
+  if (path.includes('/admin/sponsorship')) {
+    return <AdminSponsorshipView onReloadPublic={onReloadPublic} />;
+  }
+
   if (path.includes('/admin/voting/orders')) {
-    return <AdminVoteOrdersView />;
+    return <AdminVotingView onReloadPublic={onReloadPublic} />;
   }
 
   if (path.includes('/admin/audit-logs')) {
@@ -144,40 +161,7 @@ export function AdminCmsPage({ adminRole, portalData, onReloadPublic }) {
   }
 
   if (path.includes('/admin/pages')) {
-    return (
-      <Stack gap="lg">
-        <Box>
-          <Text className="mono-label" c="dimmed" style={{ fontSize: 10 }}>
-            MODUL 02 · DYNAMIC MULTI-PAGE &amp; SECTION BUILDER
-          </Text>
-          <Title order={2} mt={4} style={{ letterSpacing: '-0.03em' }}>
-            Daftar Halaman Publik (`mst_pages`)
-          </Title>
-        </Box>
-        <Card p="lg" radius={18} withBorder>
-          <Table striped highlightOnHover>
-            <Table.Thead>
-              <Table.Tr>
-                <Table.Th>Judul Halaman</Table.Th>
-                <Table.Th>Slug</Table.Th>
-                <Table.Th>Blok Section</Table.Th>
-                <Table.Th>Status</Table.Th>
-              </Table.Tr>
-            </Table.Thead>
-            <Table.Tbody>
-              {(portalData?.pages || []).map((p) => (
-                <Table.Tr key={p.id}>
-                  <Table.Td fw={600}>{p.title}</Table.Td>
-                  <Table.Td ff="monospace" fz="xs">/{p.slug}</Table.Td>
-                  <Table.Td>{(p.sections || []).length} blok terstruktur</Table.Td>
-                  <Table.Td><Badge color="teal" size="xs">{p.status}</Badge></Table.Td>
-                </Table.Tr>
-              ))}
-            </Table.Tbody>
-          </Table>
-        </Card>
-      </Stack>
-    );
+    return <AdminPagesView onReloadPublic={onReloadPublic} />;
   }
 
   if (path.includes('/admin/articles')) {

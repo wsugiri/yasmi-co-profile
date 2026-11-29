@@ -47,7 +47,7 @@ export function AdminAppearanceView({ adminRole, onReloadPublic }) {
   const music = form.music_json || {
     enabled: true,
     autoplay: true,
-    audio_url: '/assets/lagu-itm-yapmi.mp3',
+    audio_url: '/content/assets/lagu-itm-yapmi.mp3',
     title: 'Lagu Resmi ITM YAPMI',
     ring_label: 'MODEL · INDONESIA · YAPMI · ',
     volume: 0.45,
@@ -78,7 +78,7 @@ export function AdminAppearanceView({ adminRole, onReloadPublic }) {
       });
       await onReloadPublic?.();
       notifications.show({
-        title: 'Pengaturan Disimpan ke MySQL',
+        title: 'Pengaturan Disimpan',
         message: 'Tampilan publik & pengaturan musik langsung diperbarui.',
         color: 'teal',
       });
@@ -108,7 +108,7 @@ export function AdminAppearanceView({ adminRole, onReloadPublic }) {
           style={{ background: 'var(--ink)', color: 'var(--lime)' }}
           onClick={handleSave}
         >
-          Simpan ke MySQL
+          Simpan
         </Button>
       </Group>
 
@@ -135,12 +135,13 @@ export function AdminAppearanceView({ adminRole, onReloadPublic }) {
             label="Tampilkan & Aktifkan Musik Publik"
             description="Jika dimatikan, piringan musik tidak tampil dan audio tidak berputar."
             checked={Boolean(music.enabled)}
-            onChange={(e) =>
+            onChange={(e) => {
+              const checked = e.currentTarget.checked;
               setForm((prev) => ({
                 ...prev,
-                music_json: { ...music, enabled: e.currentTarget.checked },
-              }))
-            }
+                music_json: { ...(prev.music_json || music), enabled: checked },
+              }));
+            }}
           />
           <Switch
             size="md"
@@ -148,42 +149,46 @@ export function AdminAppearanceView({ adminRole, onReloadPublic }) {
             description="Jika browser memblokir, otomatis mulai pada klik pertama pengunjung."
             checked={Boolean(music.autoplay)}
             disabled={!music.enabled}
-            onChange={(e) =>
+            onChange={(e) => {
+              const checked = e.currentTarget.checked;
               setForm((prev) => ({
                 ...prev,
-                music_json: { ...music, autoplay: e.currentTarget.checked },
-              }))
-            }
+                music_json: { ...(prev.music_json || music), autoplay: checked },
+              }));
+            }}
           />
           <TextInput
             label="Judul Lagu (Tooltip)"
             value={music.title || ''}
-            onChange={(e) =>
+            onChange={(e) => {
+              const val = e.currentTarget.value;
               setForm((prev) => ({
                 ...prev,
-                music_json: { ...music, title: e.currentTarget.value },
-              }))
-            }
+                music_json: { ...(prev.music_json || music), title: val },
+              }));
+            }}
           />
           <TextInput
             label="Teks Melingkar Piringan"
             value={music.ring_label || ''}
-            onChange={(e) =>
+            onChange={(e) => {
+              const val = e.currentTarget.value;
               setForm((prev) => ({
                 ...prev,
-                music_json: { ...music, ring_label: e.currentTarget.value },
-              }))
-            }
+                music_json: { ...(prev.music_json || music), ring_label: val },
+              }));
+            }}
           />
           <TextInput
             label="Path / URL File Audio (.mp3)"
             value={music.audio_url || ''}
-            onChange={(e) =>
+            onChange={(e) => {
+              const val = e.currentTarget.value;
               setForm((prev) => ({
                 ...prev,
-                music_json: { ...music, audio_url: e.currentTarget.value },
-              }))
-            }
+                music_json: { ...(prev.music_json || music), audio_url: val },
+              }));
+            }}
           />
           <Box>
             <Text size="sm" fw={500} mb={6}>
@@ -211,34 +216,50 @@ export function AdminAppearanceView({ adminRole, onReloadPublic }) {
           <TextInput
             label="Nama Website"
             value={form.site_name || ''}
-            onChange={(e) => setForm((prev) => ({ ...prev, site_name: e.currentTarget.value }))}
+            onChange={(e) => {
+              const val = e.currentTarget.value;
+              setForm((prev) => ({ ...prev, site_name: val }));
+            }}
           />
           <TextInput
             label="Tagline"
             value={form.tagline || ''}
-            onChange={(e) => setForm((prev) => ({ ...prev, tagline: e.currentTarget.value }))}
+            onChange={(e) => {
+              const val = e.currentTarget.value;
+              setForm((prev) => ({ ...prev, tagline: val }));
+            }}
           />
           <TextInput
             label="Label CTA Kanan Navbar"
             value={form.header_cta_label || ''}
-            onChange={(e) => setForm((prev) => ({ ...prev, header_cta_label: e.currentTarget.value }))}
+            onChange={(e) => {
+              const val = e.currentTarget.value;
+              setForm((prev) => ({ ...prev, header_cta_label: val }));
+            }}
           />
           <TextInput
             label="Target URL CTA Navbar"
             value={form.header_cta_url || ''}
-            onChange={(e) => setForm((prev) => ({ ...prev, header_cta_url: e.currentTarget.value }))}
+            onChange={(e) => {
+              const val = e.currentTarget.value;
+              setForm((prev) => ({ ...prev, header_cta_url: val }));
+            }}
           />
           <TextInput
             label="Teks Stempel Melingkar Hero"
             value={form.stamp_label || ''}
-            onChange={(e) => setForm((prev) => ({ ...prev, stamp_label: e.currentTarget.value }))}
+            onChange={(e) => {
+              const val = e.currentTarget.value;
+              setForm((prev) => ({ ...prev, stamp_label: val }));
+            }}
           />
           <TextInput
             label="WhatsApp Resmi Sekretariat"
             value={contact.whatsapp || ''}
-            onChange={(e) =>
-              setForm((prev) => ({ ...prev, contact_json: { ...contact, whatsapp: e.currentTarget.value } }))
-            }
+            onChange={(e) => {
+              const val = e.currentTarget.value;
+              setForm((prev) => ({ ...prev, contact_json: { ...(prev.contact_json || contact), whatsapp: val } }));
+            }}
           />
         </SimpleGrid>
 

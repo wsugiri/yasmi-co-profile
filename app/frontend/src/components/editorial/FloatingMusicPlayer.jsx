@@ -9,7 +9,7 @@ import { IconPlayerPauseFilled, IconPlayerPlayFilled } from '@tabler/icons-react
 export function FloatingMusicPlayer({ musicConfig }) {
   const enabled = musicConfig?.enabled ?? true;
   const autoplay = musicConfig?.autoplay ?? true;
-  const audioUrl = musicConfig?.audio_url || '/assets/lagu-itm-yapmi.mp3';
+  const audioUrl = musicConfig?.audio_url || '/content/assets/lagu-itm-yapmi.mp3';
   const title = musicConfig?.title || 'Lagu Resmi ITM YAPMI';
   const ringLabel = musicConfig?.ring_label || 'MODEL · INDONESIA · YAPMI · ';
   const volume = typeof musicConfig?.volume === 'number' ? musicConfig.volume : 0.45;

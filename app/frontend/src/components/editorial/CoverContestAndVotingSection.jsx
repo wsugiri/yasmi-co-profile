@@ -149,7 +149,7 @@ export function CoverContestAndVotingSection({
       await onRefreshLeaderboard?.();
       setStep(4);
       notifications.show({
-        title: 'Suara Sah Tercatat di MySQL',
+        title: 'Suara Sah Tercatat',
         message: `+${createdOrder.vote_qty} suara ditambahkan untuk ${checkoutTarget.full_name} (${createdOrder.order_code}).`,
         color: 'teal',
       });
@@ -188,9 +188,9 @@ export function CoverContestAndVotingSection({
 
           <SimpleGrid cols={{ base: 1, sm: 3 }} spacing={12}>
             {[
-              { key: 'COVER_BOY', num: '01', name: 'Cover Boy', img: '/assets/vote-boy-1.jpg', elevated: false },
-              { key: 'COVER_GIRL', num: '02', name: 'Cover Girl', img: '/assets/vote-girl-1.jpg', elevated: true },
-              { key: 'COVER_KIDS', num: '03', name: 'Cover Kids', img: '/assets/vote-kids-1.jpg', elevated: false },
+              { key: 'COVER_BOY', num: '01', name: 'Cover Boy', img: '/content/assets/vote-boy-1.jpg', elevated: false },
+              { key: 'COVER_GIRL', num: '02', name: 'Cover Girl', img: '/content/assets/vote-girl-1.jpg', elevated: true },
+              { key: 'COVER_KIDS', num: '03', name: 'Cover Kids', img: '/content/assets/vote-kids-1.jpg', elevated: false },
             ].map((cat) => (
               <Box
                 key={cat.key}
@@ -291,7 +291,7 @@ export function CoverContestAndVotingSection({
                   {campaign?.subtitle || 'Paid Voting Periode Grand Final 2027 Sedang Berlangsung'}
                 </Text>
                 <Text size="xs" c="rgba(255,255,255,0.72)">
-                  Rp {unitPrice.toLocaleString('id-ID')} / vote · Zero-Login Checkout · Database MySQL Real-Time
+                  Rp {unitPrice.toLocaleString('id-ID')} / vote · Zero-Login Checkout · Pembaruan Real-Time
                 </Text>
               </Box>
             </Group>
@@ -346,7 +346,7 @@ export function CoverContestAndVotingSection({
             <Group gap={6} c="var(--muted)">
               <IconShieldCheck size={16} color="var(--sky1)" />
               <Text size="xs" fw={500}>
-                Anti-Tampering Ledger · Transaksi &amp; suara tersimpan di MySQL
+                Anti-Tampering Ledger · Suara hanya bertambah via pembayaran terkonfirmasi
               </Text>
             </Group>
           </Group>
@@ -383,14 +383,14 @@ export function CoverContestAndVotingSection({
                         onClick={() =>
                           onPreviewImage?.({
                             title: `${c.id} — ${c.full_name}`,
-                            image: c.photo || '/assets/vote-girl-1.jpg',
+                            image: c.photo || '/content/assets/vote-girl-1.jpg',
                             caption: `${c.category.replace('_', ' ')} · ${c.city}`,
                           })
                         }
                       >
                         <div className="mag mag--sm" style={{ aspectRatio: '4 / 5' }}>
                           <img
-                            src={c.photo || '/assets/vote-girl-1.jpg'}
+                            src={c.photo || '/content/assets/vote-girl-1.jpg'}
                             alt={c.full_name}
                             style={{ borderRadius: 12, objectPosition: 'top' }}
                           />
@@ -678,7 +678,7 @@ export function CoverContestAndVotingSection({
                     leftSection={<IconCheck size={16} />}
                     onClick={handleConfirmWebhook}
                   >
-                    Simulasi Webhook PAID (MySQL)
+                    Simulasi Webhook PAID
                   </Button>
                 </Group>
               </Stack>

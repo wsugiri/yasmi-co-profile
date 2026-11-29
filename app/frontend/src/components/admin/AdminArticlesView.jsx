@@ -23,17 +23,17 @@ import { IconCheck, IconEdit, IconExternalLink, IconPlus, IconStarFilled, IconTr
 import { adminFetch } from '../../auth/adminSession';
 
 const PRESET_IMAGES = [
-  { value: '/assets/fashion-ratie-batubara.jpg', label: 'Fashion — Batik Batu Bara' },
-  { value: '/assets/fashion-tren-remaja.jpg', label: 'Fashion — Tren Remaja Urban' },
-  { value: '/assets/fashion-kebaya.jpg', label: 'Fashion — Kebaya Modern' },
-  { value: '/assets/fashion-modest.jpg', label: 'Fashion — Modest Wear' },
-  { value: '/assets/grand-final-2026-panggung.jpg', label: 'Event — Grand Final Panggung' },
-  { value: '/assets/grand-final-2026-pemenang.jpg', label: 'Event — Pemenang Grand Final' },
-  { value: '/assets/artis-agnez.jpg', label: 'Artis — Agnez Mo' },
-  { value: '/assets/aktor-maudy.jpg', label: 'Aktor — Maudy Ayunda' },
-  { value: '/assets/aktor-nicholas.jpg', label: 'Aktor — Nicholas Saputra' },
-  { value: '/assets/wisata-pagaruyung.jpg', label: 'Wisata — Istano Basa Pagaruyung' },
-  { value: '/assets/mode-runway.jpg', label: 'Mode — Runway Editorial' },
+  { value: '/content/assets/fashion-ratie-batubara.jpg', label: 'Fashion — Batik Batu Bara' },
+  { value: '/content/assets/fashion-tren-remaja.jpg', label: 'Fashion — Tren Remaja Urban' },
+  { value: '/content/assets/fashion-kebaya.jpg', label: 'Fashion — Kebaya Modern' },
+  { value: '/content/assets/fashion-modest.jpg', label: 'Fashion — Modest Wear' },
+  { value: '/content/assets/grand-final-2026-panggung.jpg', label: 'Event — Grand Final Panggung' },
+  { value: '/content/assets/grand-final-2026-pemenang.jpg', label: 'Event — Pemenang Grand Final' },
+  { value: '/content/assets/artis-agnez.jpg', label: 'Artis — Agnez Mo' },
+  { value: '/content/assets/aktor-maudy.jpg', label: 'Aktor — Maudy Ayunda' },
+  { value: '/content/assets/aktor-nicholas.jpg', label: 'Aktor — Nicholas Saputra' },
+  { value: '/content/assets/wisata-pagaruyung.jpg', label: 'Wisata — Istano Basa Pagaruyung' },
+  { value: '/content/assets/mode-runway.jpg', label: 'Mode — Runway Editorial' },
 ];
 
 const EMPTY_FORM = {
@@ -43,7 +43,7 @@ const EMPTY_FORM = {
   slug: '',
   excerpt: '',
   body: '',
-  cover_image_url: '/assets/fashion-tren-remaja.jpg',
+  cover_image_url: '/content/assets/fashion-tren-remaja.jpg',
   author_name: 'Redaksi MODEL',
   read_time_label: '4 mnt baca',
   status: 'PUBLISHED',
@@ -137,7 +137,7 @@ export function AdminArticlesView({ onReloadPublic }) {
       await onReloadPublic?.();
       notifications.show({
         title: isEdit ? 'Berita Diperbarui' : 'Berita Baru Diterbitkan',
-        message: `Artikel "${form.title}" tersimpan di MySQL (/berita/${form.slug}).`,
+        message: `Artikel "${form.title}" berhasil disimpan (/berita/${form.slug}).`,
         color: 'teal',
       });
     } catch (err) {
@@ -166,7 +166,7 @@ export function AdminArticlesView({ onReloadPublic }) {
       <Group justify="space-between" align="flex-end" wrap="wrap">
         <Box>
           <Text className="mono-label" c="dimmed" style={{ fontSize: 10 }}>
-            MODUL 03 · EDITORIAL PORTAL BERITA (MYSQL)
+            MODUL 03 · EDITORIAL PORTAL BERITA
           </Text>
           <Title order={2} mt={4} style={{ letterSpacing: '-0.03em' }}>
             Manajemen Berita &amp; Artikel (`/berita/:slug`)
@@ -289,8 +289,9 @@ export function AdminArticlesView({ onReloadPublic }) {
               required
               value={form.slug}
               onChange={(e) => {
+                const val = slugify(e.currentTarget.value);
                 setSlugTouched(true);
-                setForm((prev) => ({ ...prev, slug: slugify(e.currentTarget.value) }));
+                setForm((prev) => ({ ...prev, slug: val }));
               }}
             />
           </SimpleGrid>
@@ -316,7 +317,10 @@ export function AdminArticlesView({ onReloadPublic }) {
               <Switch
                 label="Jadikan Headline Utama"
                 checked={form.is_headline}
-                onChange={(e) => setForm((prev) => ({ ...prev, is_headline: e.currentTarget.checked }))}
+                onChange={(e) => {
+                  const checked = e.currentTarget.checked;
+                  setForm((prev) => ({ ...prev, is_headline: checked }));
+                }}
               />
             </Box>
           </SimpleGrid>
@@ -332,7 +336,10 @@ export function AdminArticlesView({ onReloadPublic }) {
             <TextInput
               label="URL / Path Foto Sampul"
               value={form.cover_image_url}
-              onChange={(e) => setForm((prev) => ({ ...prev, cover_image_url: e.currentTarget.value }))}
+              onChange={(e) => {
+                const val = e.currentTarget.value;
+                setForm((prev) => ({ ...prev, cover_image_url: val }));
+              }}
             />
           </SimpleGrid>
 
@@ -351,7 +358,10 @@ export function AdminArticlesView({ onReloadPublic }) {
             minRows={2}
             required
             value={form.excerpt}
-            onChange={(e) => setForm((prev) => ({ ...prev, excerpt: e.currentTarget.value }))}
+            onChange={(e) => {
+              const val = e.currentTarget.value;
+              setForm((prev) => ({ ...prev, excerpt: val }));
+            }}
           />
 
           <Textarea
@@ -359,29 +369,39 @@ export function AdminArticlesView({ onReloadPublic }) {
             minRows={6}
             required
             value={form.body}
-            onChange={(e) => setForm((prev) => ({ ...prev, body: e.currentTarget.value }))}
+            onChange={(e) => {
+              const val = e.currentTarget.value;
+              setForm((prev) => ({ ...prev, body: val }));
+            }}
           />
 
           <SimpleGrid cols={{ base: 1, sm: 3 }} spacing="md">
             <TextInput
               label="Penulis"
               value={form.author_name}
-              onChange={(e) => setForm((prev) => ({ ...prev, author_name: e.currentTarget.value }))}
+              onChange={(e) => {
+                const val = e.currentTarget.value;
+                setForm((prev) => ({ ...prev, author_name: val }));
+              }}
             />
             <TextInput
               label="Estimasi Baca"
               value={form.read_time_label}
-              onChange={(e) => setForm((prev) => ({ ...prev, read_time_label: e.currentTarget.value }))}
+              onChange={(e) => {
+                const val = e.currentTarget.value;
+                setForm((prev) => ({ ...prev, read_time_label: val }));
+              }}
             />
             <TextInput
               label="Lokasi Liputan"
               value={form.credits_json?.lokasi || ''}
-              onChange={(e) =>
+              onChange={(e) => {
+                const val = e.currentTarget.value;
                 setForm((prev) => ({
                   ...prev,
-                  credits_json: { ...prev.credits_json, lokasi: e.currentTarget.value },
-                }))
-              }
+                  credits_json: { ...prev.credits_json, lokasi: val },
+                }));
+              }}
             />
           </SimpleGrid>
 
